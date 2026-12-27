@@ -28,7 +28,7 @@ kind-deps:
 	helm repo add --force-update flink-operator-$(FLINK_OPERATOR_VERSION) \
 	  https://archive.apache.org/dist/flink/flink-kubernetes-operator-$(FLINK_OPERATOR_VERSION)/
 	helm --kube-context $(KUBE_CONTEXT) upgrade --install flink-kubernetes-operator \
-	  flink-operator-$(FLINK_OPERATOR_VERSION)/flink-kubernetes-operator --set webhook.create=false --wait --timeout 5m
+	  flink-operator-$(FLINK_OPERATOR_VERSION)/flink-kubernetes-operator --set webhook.create=false -f test/e2e/operator-values.yaml --wait --timeout 5m
 
 kind-down: ; kind delete cluster --name $(KIND_CLUSTER)
 

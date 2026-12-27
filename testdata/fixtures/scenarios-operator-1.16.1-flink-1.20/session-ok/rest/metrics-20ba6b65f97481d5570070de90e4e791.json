@@ -1,0 +1,1 @@
+[{"id":"busyTimeMsPerSecond","min":0.0,"max":0.0,"avg":0.0,"sum":0.0},{"id":"backPressuredTimeMsPerSecond","min":0.0,"max":0.0,"avg":0.0,"sum":0.0},{"id":"idleTimeMsPerSecond","min":1000.0,"max":1000.0,"avg":1000.0,"sum":1000.0},{"id":"numRecordsInPerSecond","min":550.1,"max":550.1,"avg":550.1,"sum":550.1},{"id":"numRecordsOutPerSecond","min":0.0,"max":0.0,"avg":0.0,"sum":0.0}]

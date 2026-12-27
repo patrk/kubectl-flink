@@ -1,0 +1,1 @@
+{"jid":"a80f0b98a83264f4484adc45a5811e5f","name":"State machine job","execution-config":{"execution-mode":"PIPELINED","restart-strategy":"Cluster level default restart strategy","job-parallelism":1,"object-reuse-mode":false,"user-config":{}}}

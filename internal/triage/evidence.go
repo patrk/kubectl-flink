@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -77,6 +78,8 @@ type Evidence struct {
 	// HA is nil when HA is not configured or could not be read.
 	HA           *HAState `json:"ha,omitempty"`
 	HAConfigured bool     `json:"haConfigured"`
+	// ClusterMissing names the session cluster of a session job when no FlinkDeployment has that name.
+	ClusterMissing string `json:"clusterMissing,omitempty"`
 	// Snapshots are the job\'s FlinkStateSnapshots, newest first.
 	Snapshots []kube.FlinkStateSnapshot `json:"-"`
 	Gaps      []Gap                     `json:"notCollected,omitempty"`
@@ -148,6 +151,9 @@ func Collect(ctx context.Context, src Source, job *model.Job, now time.Time, th 
 	})
 	wg.Go(func() {
 		lines, errs := collectLogs(ctx, src.Kube, job.Namespace, ev.Pods)
+		if job.Kind == model.KindSessionJob {
+			lines = ownLines(lines, job.JobID)
+		}
 		ev.Logs = lines
 		for _, err := range errs {
 			gap(Kubernetes, "JobManager log", err)
@@ -169,9 +175,13 @@ func Collect(ctx context.Context, src Source, job *model.Job, now time.Time, th 
 	// A session job runs on its session cluster, whose configuration says whether HA is on.
 	haJob := job
 	if job.Kind == model.KindSessionJob {
-		if obj, err := src.Kube.Get(ctx, kube.Deployments, job.Namespace, cluster); err != nil {
+		obj, err := src.Kube.Get(ctx, kube.Deployments, job.Namespace, cluster)
+		switch {
+		case apierrors.IsNotFound(err):
+			ev.ClusterMissing = cluster
+		case err != nil:
 			gap(HA, "session cluster "+cluster, err)
-		} else {
+		default:
 			fd := model.FromDeployment(job.Context, obj.(*kube.FlinkDeployment))
 			haJob = &fd
 		}
@@ -201,6 +211,16 @@ func Collect(ctx context.Context, src Source, job *model.Job, now time.Time, th 
 	ev.Job = &jobs[0]
 	ev.Health = model.Assess(ev.Job, now, th)
 	return ev
+}
+
+// ownLines keeps the log lines that name the job id. A session cluster's JobManager logs for all of its jobs, so
+// a line that names no job may be about a neighbour: a job whose checkpoint storage is unwritable would otherwise
+// mark every job on the cluster as failing. What fails the cluster itself shows in its pods and the operator.
+func ownLines(lines []LogLine, jobID string) []LogLine {
+	if jobID == "" {
+		return nil
+	}
+	return slices.DeleteFunc(lines, func(l LogLine) bool { return !strings.Contains(l.Text, jobID) })
 }
 
 // collectLogs reads the problem lines of every JobManager container's log, and of its previous container when

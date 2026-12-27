@@ -1,0 +1,129 @@
+{
+    "apiVersion": "flink.apache.org/v1beta1",
+    "kind": "FlinkSessionJob",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"flink.apache.org/v1beta1\",\"kind\":\"FlinkSessionJob\",\"metadata\":{\"annotations\":{},\"name\":\"session-bad-jar\",\"namespace\":\"default\"},\"spec\":{\"deploymentName\":\"session\",\"flinkConfiguration\":{},\"job\":{\"args\":[],\"jarURI\":\"http://jars/does-not-exist.jar\",\"parallelism\":1,\"upgradeMode\":\"stateless\"}}}\n"
+        },
+        "creationTimestamp": "2026-12-27T17:17:50Z",
+        "finalizers": [
+            "flinksessionjobs.flink.apache.org/finalizer"
+        ],
+        "generation": 1,
+        "managedFields": [
+            {
+                "apiVersion": "flink.apache.org/v1beta1",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:metadata": {
+                        "f:finalizers": {
+                            ".": {},
+                            "v:\"flinksessionjobs.flink.apache.org/finalizer\"": {}
+                        }
+                    }
+                },
+                "manager": "fabric8-kubernetes-client",
+                "operation": "Update",
+                "time": "2026-12-27T17:17:50Z"
+            },
+            {
+                "apiVersion": "flink.apache.org/v1beta1",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:metadata": {
+                        "f:annotations": {
+                            ".": {},
+                            "f:kubectl.kubernetes.io/last-applied-configuration": {}
+                        }
+                    },
+                    "f:spec": {
+                        ".": {},
+                        "f:deploymentName": {},
+                        "f:flinkConfiguration": {},
+                        "f:job": {
+                            ".": {},
+                            "f:args": {},
+                            "f:jarURI": {},
+                            "f:parallelism": {},
+                            "f:upgradeMode": {}
+                        }
+                    }
+                },
+                "manager": "kubectl-client-side-apply",
+                "operation": "Update",
+                "time": "2026-12-27T17:17:50Z"
+            },
+            {
+                "apiVersion": "flink.apache.org/v1beta1",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:status": {
+                        ".": {},
+                        "f:error": {},
+                        "f:jobStatus": {
+                            ".": {},
+                            "f:checkpointInfo": {
+                                ".": {},
+                                "f:lastPeriodicCheckpointTimestamp": {}
+                            },
+                            "f:jobId": {},
+                            "f:savepointInfo": {
+                                ".": {},
+                                "f:lastPeriodicSavepointTimestamp": {},
+                                "f:savepointHistory": {}
+                            },
+                            "f:state": {}
+                        },
+                        "f:lifecycleState": {},
+                        "f:observedGeneration": {},
+                        "f:reconciliationStatus": {
+                            ".": {},
+                            "f:lastReconciledSpec": {},
+                            "f:reconciliationTimestamp": {},
+                            "f:state": {}
+                        }
+                    }
+                },
+                "manager": "fabric8-kubernetes-client",
+                "operation": "Update",
+                "subresource": "status",
+                "time": "2026-12-27T17:18:37Z"
+            }
+        ],
+        "name": "session-bad-jar",
+        "namespace": "default",
+        "resourceVersion": "2651719",
+        "uid": "43c9b43d-dd61-4b86-a479-a102c139f85f"
+    },
+    "spec": {
+        "deploymentName": "session",
+        "flinkConfiguration": {},
+        "job": {
+            "args": [],
+            "jarURI": "http://jars/does-not-exist.jar",
+            "parallelism": 1,
+            "upgradeMode": "stateless"
+        }
+    },
+    "status": {
+        "error": "{\"type\":\"org.apache.flink.kubernetes.operator.exception.ReconciliationException\",\"message\":\"java.io.FileNotFoundException: http://jars/does-not-exist.jar\",\"additionalMetadata\":{},\"throwableList\":[{\"type\":\"java.io.FileNotFoundException\",\"message\":\"http://jars/does-not-exist.jar\",\"additionalMetadata\":{}},{\"type\":\"java.io.FileNotFoundException\",\"message\":\"http://jars/does-not-exist.jar\",\"additionalMetadata\":{}}]}",
+        "jobStatus": {
+            "checkpointInfo": {
+                "lastPeriodicCheckpointTimestamp": 0
+            },
+            "jobId": "da0d1718d968b9c9900dd92acdb20372",
+            "savepointInfo": {
+                "lastPeriodicSavepointTimestamp": 0,
+                "savepointHistory": []
+            },
+            "state": "RECONCILING"
+        },
+        "lifecycleState": "UPGRADING",
+        "observedGeneration": 1,
+        "reconciliationStatus": {
+            "lastReconciledSpec": "{\"spec\":{\"job\":{\"jarURI\":\"http://jars/does-not-exist.jar\",\"parallelism\":1,\"entryClass\":null,\"args\":[],\"state\":\"suspended\",\"savepointTriggerNonce\":null,\"initialSavepointPath\":null,\"checkpointTriggerNonce\":null,\"upgradeMode\":\"stateless\",\"allowNonRestoredState\":null,\"savepointRedeployNonce\":null,\"autoscalerResetNonce\":null},\"restartNonce\":null,\"flinkConfiguration\":{},\"deploymentName\":\"session\"},\"resource_metadata\":{\"apiVersion\":\"flink.apache.org/v1beta1\",\"firstDeployment\":true}}",
+            "reconciliationTimestamp": 1798391917757,
+            "state": "UPGRADING"
+        }
+    }
+}

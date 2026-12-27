@@ -1,0 +1,142 @@
+{
+    "apiVersion": "flink.apache.org/v1beta1",
+    "kind": "FlinkSessionJob",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"flink.apache.org/v1beta1\",\"kind\":\"FlinkSessionJob\",\"metadata\":{\"annotations\":{},\"name\":\"session-checkpoint-storage\",\"namespace\":\"default\"},\"spec\":{\"deploymentName\":\"session\",\"flinkConfiguration\":{\"execution.checkpointing.dir\":\"file:///sys/flink-checkpoints\",\"execution.checkpointing.interval\":\"10s\"},\"job\":{\"args\":[],\"jarURI\":\"http://jars/StateMachineExample.jar\",\"parallelism\":1,\"upgradeMode\":\"stateless\"}}}\n"
+        },
+        "creationTimestamp": "2026-12-27T17:19:48Z",
+        "finalizers": [
+            "flinksessionjobs.flink.apache.org/finalizer"
+        ],
+        "generation": 1,
+        "managedFields": [
+            {
+                "apiVersion": "flink.apache.org/v1beta1",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:metadata": {
+                        "f:finalizers": {
+                            ".": {},
+                            "v:\"flinksessionjobs.flink.apache.org/finalizer\"": {}
+                        }
+                    }
+                },
+                "manager": "fabric8-kubernetes-client",
+                "operation": "Update",
+                "time": "2026-12-27T17:19:48Z"
+            },
+            {
+                "apiVersion": "flink.apache.org/v1beta1",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:metadata": {
+                        "f:annotations": {
+                            ".": {},
+                            "f:kubectl.kubernetes.io/last-applied-configuration": {}
+                        }
+                    },
+                    "f:spec": {
+                        ".": {},
+                        "f:deploymentName": {},
+                        "f:flinkConfiguration": {
+                            ".": {},
+                            "f:execution.checkpointing.dir": {},
+                            "f:execution.checkpointing.interval": {}
+                        },
+                        "f:job": {
+                            ".": {},
+                            "f:args": {},
+                            "f:jarURI": {},
+                            "f:parallelism": {},
+                            "f:upgradeMode": {}
+                        }
+                    }
+                },
+                "manager": "kubectl-client-side-apply",
+                "operation": "Update",
+                "time": "2026-12-27T17:19:48Z"
+            },
+            {
+                "apiVersion": "flink.apache.org/v1beta1",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:status": {
+                        ".": {},
+                        "f:error": {},
+                        "f:jobStatus": {
+                            ".": {},
+                            "f:checkpointInfo": {
+                                ".": {},
+                                "f:lastPeriodicCheckpointTimestamp": {}
+                            },
+                            "f:jobId": {},
+                            "f:jobName": {},
+                            "f:savepointInfo": {
+                                ".": {},
+                                "f:lastPeriodicSavepointTimestamp": {},
+                                "f:savepointHistory": {}
+                            },
+                            "f:startTime": {},
+                            "f:state": {},
+                            "f:updateTime": {}
+                        },
+                        "f:lifecycleState": {},
+                        "f:observedGeneration": {},
+                        "f:reconciliationStatus": {
+                            ".": {},
+                            "f:lastReconciledSpec": {},
+                            "f:reconciliationTimestamp": {},
+                            "f:state": {}
+                        }
+                    }
+                },
+                "manager": "fabric8-kubernetes-client",
+                "operation": "Update",
+                "subresource": "status",
+                "time": "2026-12-27T17:20:01Z"
+            }
+        ],
+        "name": "session-checkpoint-storage",
+        "namespace": "default",
+        "resourceVersion": "2652144",
+        "uid": "2e58e63f-9810-4365-ae50-1544bbe9e83a"
+    },
+    "spec": {
+        "deploymentName": "session",
+        "flinkConfiguration": {
+            "execution.checkpointing.dir": "file:///sys/flink-checkpoints",
+            "execution.checkpointing.interval": "10s"
+        },
+        "job": {
+            "args": [],
+            "jarURI": "http://jars/StateMachineExample.jar",
+            "parallelism": 1,
+            "upgradeMode": "stateless"
+        }
+    },
+    "status": {
+        "error": "{\"type\":\"org.apache.flink.util.SerializedThrowable\",\"message\":\"org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.\",\"additionalMetadata\":{},\"throwableList\":[{\"type\":\"org.apache.flink.util.SerializedThrowable\",\"message\":\"java.util.concurrent.CompletionException: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.\",\"additionalMetadata\":{}},{\"type\":\"org.apache.flink.util.SerializedThrowable\",\"message\":\"org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.\",\"additionalMetadata\":{}}]}",
+        "jobStatus": {
+            "checkpointInfo": {
+                "lastPeriodicCheckpointTimestamp": 0
+            },
+            "jobId": "5ed33b8106f68935d7da423ab0ee7264",
+            "jobName": "State machine job",
+            "savepointInfo": {
+                "lastPeriodicSavepointTimestamp": 0,
+                "savepointHistory": []
+            },
+            "startTime": "1798391989932",
+            "state": "FAILED",
+            "updateTime": "1798392001208"
+        },
+        "lifecycleState": "FAILED",
+        "observedGeneration": 1,
+        "reconciliationStatus": {
+            "lastReconciledSpec": "{\"spec\":{\"job\":{\"jarURI\":\"http://jars/StateMachineExample.jar\",\"parallelism\":1,\"entryClass\":null,\"args\":[],\"state\":\"running\",\"savepointTriggerNonce\":null,\"initialSavepointPath\":null,\"checkpointTriggerNonce\":null,\"upgradeMode\":\"stateless\",\"allowNonRestoredState\":null,\"savepointRedeployNonce\":null,\"autoscalerResetNonce\":null},\"restartNonce\":null,\"flinkConfiguration\":{\"execution.checkpointing.dir\":\"file:///sys/flink-checkpoints\",\"execution.checkpointing.interval\":\"10s\"},\"deploymentName\":\"session\"},\"resource_metadata\":{\"apiVersion\":\"flink.apache.org/v1beta1\",\"firstDeployment\":true}}",
+            "reconciliationTimestamp": 1798391988929,
+            "state": "DEPLOYED"
+        }
+    }
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Saves a FlinkDeployment and its JobManager REST responses as test fixtures.
-# Usage: OUT=<dir> KUBE_CONTEXT=<ctx> hack/capture-fixtures.sh <name>
+# Saves a FlinkDeployment and its JobManager REST responses as test fixtures. With SESSION_JOB, <name> is a session
+# cluster, and the responses are those about that FlinkSessionJob, one of several jobs on the cluster.
+# Usage: OUT=<dir> KUBE_CONTEXT=<ctx> [SESSION_JOB=<session job>] hack/capture-fixtures.sh <name>
 set -euo pipefail
 name=${1:?name}
 : "${OUT:?}" "${KUBE_CONTEXT:?}"
@@ -10,6 +11,7 @@ rm -rf "$OUT/rest"
 mkdir -p "$OUT/rest"
 
 k get flinkdeployment "$name" -o json --show-managed-fields > "$OUT/flinkdeployment.json"
+[[ -z ${SESSION_JOB:-} ]] || k get flinksessionjob "$SESSION_JOB" -o json --show-managed-fields > "$OUT/flinksessionjob.json"
 k get pods -l "app=$name" -o json > "$OUT/pods.json"
 # All namespace events: pod and deployment events carry other involvedObject names than the CR.
 k get events -o json > "$OUT/events.json"
@@ -52,7 +54,11 @@ get /config config
 get /jobmanager/config jobmanager-config
 get /taskmanagers taskmanagers
 get /jobs/overview jobs-overview
-jid=$(jq -er '.jobs[0].jid' "$OUT/rest/jobs-overview.json") || { echo "no job in /jobs/overview" >&2; exit 1; }
+if [[ -n ${SESSION_JOB:-} ]]; then
+  jid=$(jq -er '.status.jobStatus.jobId // empty' "$OUT/flinksessionjob.json") || { echo "$SESSION_JOB has no job id" >&2; exit 1; }
+else
+  jid=$(jq -er '.jobs[0].jid' "$OUT/rest/jobs-overview.json") || { echo "no job in /jobs/overview" >&2; exit 1; }
+fi
 get "/jobs/$jid" job
 # REQUIRE_EXCEPTIONS=1 waits for the failure a scenario induced to reach the exception history.
 if [[ ${REQUIRE_EXCEPTIONS:-} == 1 ]]; then

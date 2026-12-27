@@ -22,15 +22,14 @@ func Server(t testing.TB, dir string) (srv *httptest.Server, jid string) {
 		}
 		return b
 	}
-	var overview struct {
-		Jobs []struct {
-			JID string `json:"jid"`
-		} `json:"jobs"`
+	// The captured job's own answer names it; on a session cluster the overview lists its neighbours too.
+	var job struct {
+		JID string `json:"jid"`
 	}
-	if err := json.Unmarshal(read("jobs-overview"), &overview); err != nil || len(overview.Jobs) == 0 {
-		t.Fatalf("%s: no job in jobs-overview: %v", dir, err)
+	if err := json.Unmarshal(read("job"), &job); err != nil || job.JID == "" {
+		t.Fatalf("%s: no job id in job.json: %v", dir, err)
 	}
-	jid = overview.Jobs[0].JID
+	jid = job.JID
 	routes := map[string]string{
 		"/config": "config", "/jobs/overview": "jobs-overview", "/jobs/" + jid: "job",
 		"/jobs/" + jid + "/exceptions": "exceptions", "/jobs/" + jid + "/checkpoints": "checkpoints",

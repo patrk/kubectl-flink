@@ -54,16 +54,17 @@ const (
 	SigSinkIdle         = "performance.sink-idle"
 	SigSkew             = "performance.skew" // "<vertex>: subtasks busy N to M ms/s, receiving A to B records/s"
 	SigHALeftover       = "ha.leftover"
-	SigSnapshotIgnored  = "snapshot.ignored"   // computed: FlinkStateSnapshots the operator has not processed
-	SigSnapshotFail     = "snapshot.failing"   // "<TYPE> <name> <state> after N failures: error" of a snapshot
-	SigSnapshotDone     = "snapshot.completed" // "<TYPE> <name> <age> ago: path" of a completed snapshot
+	SigSnapshotIgnored  = "snapshot.ignored"        // computed: FlinkStateSnapshots the operator has not processed
+	SigSnapshotFail     = "snapshot.failing"        // "<TYPE> <name> <state> after N failures: error" of a snapshot
+	SigSnapshotDone     = "snapshot.completed"      // "<TYPE> <name> <age> ago: path" of a completed snapshot
+	SigClusterMissing   = "session.cluster-missing" // "<cluster> in <namespace>": a session job's cluster does not exist
 )
 
 // Kinds is the vocabulary rules may use.
 var Kinds = []string{
 	SigLifecycle, SigJobManager, SigJobState, SigOperatorError, SigHealth, SigEvent, SigPodWaiting, SigPodTerminated, SigPodMount,
 	SigPodUnschedulable, SigLog, SigException, SigExceptionCause, SigCheckpointStale, SigCheckpointFail, SigRestored,
-	SigRestarts, SigJobsMultiple, SigSpecChange, SigSpecWriter, SigBackpressure, SigBottleneck, SigSinkIdle, SigSkew, SigHALeftover, SigSnapshotIgnored, SigSnapshotFail, SigSnapshotDone,
+	SigRestarts, SigJobsMultiple, SigSpecChange, SigSpecWriter, SigBackpressure, SigBottleneck, SigSinkIdle, SigSkew, SigHALeftover, SigSnapshotIgnored, SigSnapshotFail, SigSnapshotDone, SigClusterMissing,
 }
 
 // Signals reduces evidence to signals, deduplicated, in a stable order.
@@ -110,6 +111,9 @@ func Signals(ev *Evidence) []Signal {
 		if slices.Contains(w.Fields, "restartNonce") {
 			add(SigSpecWriter, Operator, fmt.Sprintf("restartNonce by %s (generation %d)", w.Manager, j.Generation))
 		}
+	}
+	if ev.ClusterMissing != "" {
+		add(SigClusterMissing, Operator, ev.ClusterMissing+" in "+j.Namespace)
 	}
 	for i := range ev.Pods {
 		podSignals(&ev.Pods[i], ev.Events, add)

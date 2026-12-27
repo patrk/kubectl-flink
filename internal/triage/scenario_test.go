@@ -60,6 +60,12 @@ func TestScenarioVerdicts(t *testing.T) {
 		"snapshots":          {"", model.OK},
 		"savepoint-failing":  {"savepoint-dir-missing", model.OK},
 		"snapshot-ignored":   {"snapshots-ignored", model.OK},
+		// Session jobs on one cluster: session-ok runs beside the others' failures in the shared JobManager log.
+		"session-ok":                 {"", model.OK},
+		"session-unreachable":        {"dependency-unreachable", model.Failed},
+		"session-checkpoint-storage": {"checkpoint-storage-unwritable", model.Failed},
+		"session-bad-jar":            {"", model.Progressing},
+		"session-no-cluster":         {"session-cluster-missing", model.Progressing},
 	}
 	dirs, _ := filepath.Glob("../../testdata/fixtures/scenarios-*/*")
 	if len(dirs) < 2*len(want) {
