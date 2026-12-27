@@ -22,24 +22,22 @@ Set Framerate 30
 Source docs/demo/env.tape
 
 Sleep 700ms
-Type "# 2,009 FlinkDeployments in 44 namespaces: 9 run" Sleep 300ms Enter
-Type "# here, 2,000 carry statuses copied from real jobs" Sleep 900ms Enter
-Type "# Which ones need you, and why?" Sleep 900ms Enter
+Type "# 2,011 Flink jobs in 45 namespaces: 11 run here," Sleep 300ms Enter
+Type "# 2,000 carry statuses copied from real jobs" Sleep 900ms Enter
 Type "kubectl flink-triage top -A" Sleep 500ms Enter
-Sleep 4s
-# Every job, the worst first; then one job's verdict.
-Sleep 1s
-Type@120ms "/order-export" Sleep 500ms Enter Sleep 700ms
-Enter Sleep 5s
-Escape Sleep 600ms
-# A running job's operators, coloured as the Flink web UI colours them.
+Sleep 4.5s
+Type "q" Sleep 400ms
+Ctrl+L Sleep 300ms
+Type "# a clickstream job falls behind; why?" Sleep 600ms Enter
+Type "kubectl flink-triage top -n shop" Sleep 500ms Enter
+Sleep 2.5s
+Type@120ms "/clicks" Sleep 400ms Enter Sleep 600ms
+Enter Sleep 8s
+Type "2" Sleep 5s
 Escape Sleep 300ms
-Type@120ms "/settlement" Sleep 500ms Enter Sleep 700ms
-Enter Sleep 2.5s
-Type "2" Sleep 4.5s
-Escape Sleep 400ms
-Type "q" Sleep 500ms
-Ctrl+L Sleep 400ms
-Type "# kubectl flink-triage: one command per question," Sleep 300ms Enter
-Type "# for 9 jobs or 2,000" Sleep 900ms Enter
+Type "q" Sleep 400ms
+Ctrl+L Sleep 300ms
+Type "# health of 2,000 jobs: 0.15 s" Sleep 300ms Enter
+Type "# one job by its business ID: 24 ms" Sleep 300ms Enter
+Type "# why, with the evidence: one command" Sleep 600ms Enter
 Type "# github.com/patrk/kubectl-flink" Sleep 3s

@@ -6,7 +6,7 @@
 # Usage: hack/demo-gifs.sh [tape...], from the repository root after make build demo.
 set -euo pipefail
 tapes=("$@")
-[[ ${#tapes[@]} -gt 0 ]] || tapes=(highlights ls why top ids classic crashloop graph)
+[[ ${#tapes[@]} -gt 0 ]] || tapes=(highlights ls why top ids classic crashloop graph hotkey slowdb dbdown)
 out=docs/demo/out
 # VHS takes only relative paths after Source, so the variants are written next to the tapes.
 work=docs/demo/.work
