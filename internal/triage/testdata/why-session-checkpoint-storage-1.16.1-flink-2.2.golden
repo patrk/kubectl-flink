@@ -1,0 +1,45 @@
+FlinkSessionJob default/session-checkpoint-storage in context kind, job 15918fbb8811b2569387896b5b9716c4 · FAILED
+  lifecycle FAILED: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.
+  job FAILED
+
+Matched patterns
+  1. FAILED: Flink cannot write its checkpoint storage at file:/sys/flink-checkpoints/15918fbb8811b2569387896b5b9716c4/shared (runtime, newest evidence 51s ago)
+    The JobManager creates the checkpoint directories when the job starts and fails if it cannot. On a volume the Flink user (uid 9999 in the official image)
+    needs write access; on object storage, the credentials or the bucket are usually wrong.
+    Next: Check execution.checkpointing.dir, and that the Flink user can write there.
+    · exception.cause: java.io.IOException: Failed to create directory for shared state: file:/sys/flink-checkpoints/15918fbb8811b2569387896b5b9716c4/shared
+    · log.jobmanager: Caused by: java.io.IOException: Failed to create directory for shared state: file:/sys/flink-checkpoints/15918fbb8811b2569387896b5b9716c4…
+
+Also seen, not explained by the above
+  · exception: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster. (51s ago)
+  · operator.error: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.
+
+Operator
+  lifecycle FAILED, JobManager -, job FAILED, reconciled 52s ago, generation 1 (observed 1)
+  error: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.
+    caused by SerializedThrowable: java.util.concurrent.CompletionException: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage a…
+    caused by SerializedThrowable: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.
+  spec written by kubectl-client-side-apply, last 52s ago
+
+Kubernetes
+  pod session-7d4d784449-chkfh (jobmanager): Running, ready
+  pod session-taskmanager-1-1 (taskmanager): Running, ready
+  pod session-taskmanager-1-2 (taskmanager): Running, ready
+  warning events, newest first:
+    41s ago JobException on FlinkSessionJob: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster. at org.apache.flink.run…
+    41s ago Error on FlinkSessionJob: Could not start the JobMaster. -> org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at che…
+    51s ago Error on FlinkSessionJob: java.util.concurrent.ExecutionException: org.apache.flink.runtime.rest.util.RestClientException: [org.apache.flink.runtim…
+    84s ago Unhealthy ×4 on Pod: Startup probe failed: Get "http://10.244.0.66:8081/config": dial tcp 10.244.0.66:8081: connect: connection refused
+  JobManager log, error lines:
+    Caused by: java.io.IOException: Failed to create directory for shared state: file:/sys/flink-checkpoints/15918fbb8811b2569387896b5b9716c4/shared
+
+Runtime
+  job FAILED, Flink 2.2.1, 3 job(s) on the cluster
+  1 failure(s), newest 51s ago: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.
+    caused by java.io.IOException: Failed to create directory for shared state: file:/sys/flink-checkpoints/15918fbb8811b2569387896b5b9716c4/shared
+  checkpoints: none completed, interval 2s, 0 completed, 0 failed
+
+Performance
+
+HA
+  HA not configured

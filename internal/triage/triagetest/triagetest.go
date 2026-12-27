@@ -1,5 +1,6 @@
 // Package triagetest serves captured scenarios to tests: the resource, pods, events, ConfigMaps and JobManager
-// logs through a fake API server, and the JobManager REST answers through a fake JobManager.
+// logs through a fake API server, and the JobManager REST answers through a fake JobManager. A session job's
+// scenario holds the FlinkSessionJob and, when it exists, its session cluster's FlinkDeployment.
 package triagetest
 
 import (
@@ -37,8 +38,19 @@ type Scenario struct {
 func Load(t testing.TB, dir string) *Scenario {
 	t.Helper()
 	f := kubetest.New(t)
-	fd := kubetest.ReadFixture(t, filepath.Join(dir, "flinkdeployment.json"))
-	f.Put("flinkdeployments", fd)
+	var fd, sj map[string]any
+	if _, err := os.Stat(filepath.Join(dir, "flinkdeployment.json")); err == nil {
+		fd = kubetest.ReadFixture(t, filepath.Join(dir, "flinkdeployment.json"))
+		f.Put("flinkdeployments", fd)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "flinksessionjob.json")); err == nil {
+		sj = kubetest.ReadFixture(t, filepath.Join(dir, "flinksessionjob.json"))
+		f.Put("flinksessionjobs", sj)
+	}
+	res := fd
+	if sj != nil {
+		res = sj
+	}
 	f.PutAll("pods", filepath.Join(dir, "pods.json"))
 	f.PutAll("events", filepath.Join(dir, "events.json"))
 	for file, resource := range map[string]string{"configmaps.json": "configmaps", "snapshots.json": "flinkstatesnapshots"} {
@@ -46,7 +58,7 @@ func Load(t testing.TB, dir string) *Scenario {
 			f.PutAll(resource, filepath.Join(dir, file))
 		}
 	}
-	ns := fd["metadata"].(map[string]any)["namespace"].(string)
+	ns := res["metadata"].(map[string]any)["namespace"].(string)
 	logs, _ := filepath.Glob(filepath.Join(dir, "logs", "*.txt"))
 	f.Logs = map[string]string{}
 	for _, l := range logs {
@@ -65,7 +77,12 @@ func Load(t testing.TB, dir string) *Scenario {
 	if err != nil {
 		t.Fatal(err)
 	}
-	job := JobOf(t, fd)
+	var job model.Job
+	if sj != nil {
+		job = SessionJobOf(t, sj)
+	} else {
+		job = JobOf(t, fd)
+	}
 	s := &Scenario{Dir: dir, API: f, Client: c, REST: flink.Direct("http://127.0.0.1:1"), Job: &job}
 	s.Now = captureTime(t, dir, &job)
 	if _, err := os.Stat(filepath.Join(dir, "rest")); err == nil {
@@ -89,6 +106,17 @@ func JobOf(t testing.TB, fd map[string]any) model.Job {
 		t.Fatal(err)
 	}
 	return model.FromDeployment("kind", &obj)
+}
+
+// SessionJobOf converts a fixture FlinkSessionJob as resolveJob would.
+func SessionJobOf(t testing.TB, sj map[string]any) model.Job {
+	t.Helper()
+	var obj kube.FlinkSessionJob
+	b, _ := json.Marshal(sj)
+	if err := json.Unmarshal(b, &obj); err != nil {
+		t.Fatal(err)
+	}
+	return model.FromSessionJob("kind", &obj)
 }
 
 // captureTime is when the scenario was captured: the JobManager's clock if REST was captured, else the time the

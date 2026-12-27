@@ -1,0 +1,1 @@
+{"jid":"c42240dea0f19354972b8c1212244ad1","name":"Socket Window WordCount","execution-config":{"execution-mode":"PIPELINED","restart-strategy":"Cluster level default restart strategy","job-parallelism":1,"object-reuse-mode":false,"user-config":{}}}

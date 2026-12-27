@@ -1,0 +1,1 @@
+{"jid":"15918fbb8811b2569387896b5b9716c4","name":"State machine job","execution-config":{"restart-strategy":"Cluster level default restart strategy","job-parallelism":1,"object-reuse-mode":false,"user-config":{}}}

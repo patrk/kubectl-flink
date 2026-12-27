@@ -1,0 +1,30 @@
+FlinkSessionJob default/session-bad-jar in context kind, job 3557ad634b4698487eff60aec9f873d5 · PROGRESSING
+  lifecycle UPGRADING
+  job RECONCILING
+
+Matched patterns
+  none of the known patterns matches
+  and nothing else looks wrong
+
+Operator
+  lifecycle UPGRADING, JobManager -, job RECONCILING, reconciled 4s ago, generation 1 (observed 1)
+  error: http://jars/does-not-exist.jar
+    caused by FileNotFoundException: http://jars/does-not-exist.jar
+    caused by FileNotFoundException: http://jars/does-not-exist.jar
+  spec written by kubectl-client-side-apply, last 54s ago
+
+Kubernetes
+  pod session-746789d7d4-q66vb (jobmanager): Running, ready
+  pod session-taskmanager-1-1 (taskmanager): Running, ready
+  pod session-taskmanager-1-2 (taskmanager): Running, ready
+  warning events, newest first:
+    5s ago Error ×7 on FlinkSessionJob: http://jars/does-not-exist.jar -> http://jars/does-not-exist.jar
+    70s ago Unhealthy ×4 on Pod: Startup probe failed: Get "http://10.244.0.72:8081/config": dial tcp 10.244.0.72:8081: connect: connection refused
+
+Runtime
+  not collected: JobManager REST API: Get "http://127.0.0.1:1/config": dial tcp 127.0.0.1:1: connect: connection refused
+
+Performance
+
+HA
+  HA not configured

@@ -161,6 +161,21 @@ rules:
     explain: '{{.detail}}'
     remedy: 'Fix the spec; nothing is deployed until it validates.'
 
+  # The operator reads the Flink version of a session job from its cluster; without one it reports "Flink version
+  # null is not supported", which this explains.
+  - id: session-cluster-missing
+    layer: operator
+    severity: FAILED
+    when:
+      - signal: session.cluster-missing
+        match: '^(?P<cluster>\S+) in (?P<ns>\S+)$'
+    supersedes: [unsupported-flink-version]
+    title: 'The session cluster {{.cluster}} does not exist'
+    explain: >-
+      spec.deploymentName names the FlinkDeployment the job runs on, and there is none called {{.cluster}} in
+      {{.ns}}. The operator does not submit the job until it exists.
+    remedy: 'Fix spec.deploymentName, or create the session cluster: kubectl get flinkdeployments -n {{.ns}}'
+
   - id: unsupported-flink-version
     layer: operator
     severity: FAILED
@@ -275,7 +290,7 @@ rules:
     explain: >-
       Changing spec.restartNonce makes the operator restart the job, and {{.manager}} owns the field. The resource is
       at generation {{.generation}}; if the restarts are not yours, they come from whatever runs as {{.manager}}.
-    remedy: 'kubectl get flinkdeployment {{.name}} -n {{.namespace}} --show-managed-fields -o yaml'
+    remedy: 'kubectl get {{.resource}} {{.name}} -n {{.namespace}} --show-managed-fields -o yaml'
 
   - id: backpressure
     layer: performance

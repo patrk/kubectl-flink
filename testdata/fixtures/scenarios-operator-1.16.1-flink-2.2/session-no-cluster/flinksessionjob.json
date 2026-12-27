@@ -1,0 +1,72 @@
+{
+    "apiVersion": "flink.apache.org/v1beta1",
+    "kind": "FlinkSessionJob",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"flink.apache.org/v1beta1\",\"kind\":\"FlinkSessionJob\",\"metadata\":{\"annotations\":{},\"name\":\"session-no-cluster\",\"namespace\":\"default\"},\"spec\":{\"deploymentName\":\"does-not-exist\",\"flinkConfiguration\":{},\"job\":{\"args\":[],\"jarURI\":\"http://jars/StateMachineExample.jar\",\"parallelism\":1,\"upgradeMode\":\"stateless\"}}}\n"
+        },
+        "creationTimestamp": "2026-12-27T17:17:50Z",
+        "finalizers": [
+            "flinksessionjobs.flink.apache.org/finalizer"
+        ],
+        "generation": 1,
+        "managedFields": [
+            {
+                "apiVersion": "flink.apache.org/v1beta1",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:metadata": {
+                        "f:finalizers": {
+                            ".": {},
+                            "v:\"flinksessionjobs.flink.apache.org/finalizer\"": {}
+                        }
+                    }
+                },
+                "manager": "fabric8-kubernetes-client",
+                "operation": "Update",
+                "time": "2026-12-27T17:17:50Z"
+            },
+            {
+                "apiVersion": "flink.apache.org/v1beta1",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:metadata": {
+                        "f:annotations": {
+                            ".": {},
+                            "f:kubectl.kubernetes.io/last-applied-configuration": {}
+                        }
+                    },
+                    "f:spec": {
+                        ".": {},
+                        "f:deploymentName": {},
+                        "f:flinkConfiguration": {},
+                        "f:job": {
+                            ".": {},
+                            "f:args": {},
+                            "f:jarURI": {},
+                            "f:parallelism": {},
+                            "f:upgradeMode": {}
+                        }
+                    }
+                },
+                "manager": "kubectl-client-side-apply",
+                "operation": "Update",
+                "time": "2026-12-27T17:17:50Z"
+            }
+        ],
+        "name": "session-no-cluster",
+        "namespace": "default",
+        "resourceVersion": "2651575",
+        "uid": "cf78956c-72ce-4a15-ae57-dde1f79bb66e"
+    },
+    "spec": {
+        "deploymentName": "does-not-exist",
+        "flinkConfiguration": {},
+        "job": {
+            "args": [],
+            "jarURI": "http://jars/StateMachineExample.jar",
+            "parallelism": 1,
+            "upgradeMode": "stateless"
+        }
+    }
+}

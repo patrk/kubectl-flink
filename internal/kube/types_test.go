@@ -36,11 +36,34 @@ func TestDecodeFixtures(t *testing.T) {
 		if fd.Status.LifecycleState == "" || fd.Status.ReconciliationStatus.ReconciliationTimestamp == 0 {
 			t.Errorf("%s: status not decoded: %+v", p, fd.Status)
 		}
-		if fd.Spec.Job == nil || fd.Spec.FlinkVersion == "" || fd.Spec.FlinkConfiguration["taskmanager.numberOfTaskSlots"] != "1" {
+		// The session cluster of a session job's scenario has no job of its own.
+		_, err := os.Stat(filepath.Join(filepath.Dir(p), "flinksessionjob.json"))
+		session := err == nil
+		if (fd.Spec.Job == nil) != session || fd.Spec.FlinkVersion == "" || fd.Spec.FlinkConfiguration["taskmanager.numberOfTaskSlots"] != "1" {
 			t.Errorf("%s: spec not decoded: %+v", p, fd.Spec)
 		}
 		if _, ok := fd.Annotations[lastAppliedAnnotation]; ok {
 			t.Errorf("%s: last-applied-configuration kept", p)
+		}
+	}
+}
+
+func TestDecodeSessionJobFixtures(t *testing.T) {
+	paths, _ := filepath.Glob("../../testdata/fixtures/scenarios-*/*/flinksessionjob.json")
+	if len(paths) == 0 {
+		t.Fatal("no session job fixtures")
+	}
+	for _, p := range paths {
+		b, err := os.ReadFile(p) // #nosec G304 -- test fixtures
+		if err != nil {
+			t.Fatal(err)
+		}
+		var sj FlinkSessionJob
+		if err := json.Unmarshal(b, &sj); err != nil {
+			t.Fatalf("%s: %v", p, err)
+		}
+		if sj.Name == "" || sj.Namespace == "" || sj.Generation == 0 || sj.Spec.DeploymentName == "" || sj.Spec.Job == nil || sj.Spec.Job.JarURI == "" {
+			t.Errorf("%s: not decoded: %+v %+v", p, sj.Metadata, sj.Spec)
 		}
 	}
 }

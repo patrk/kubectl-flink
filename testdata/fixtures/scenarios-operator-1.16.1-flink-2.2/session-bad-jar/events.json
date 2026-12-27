@@ -1,0 +1,486 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 7,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:50Z",
+      "involvedObject": {
+        "apiVersion": "flink.apache.org/v1beta1",
+        "kind": "FlinkSessionJob",
+        "name": "session-bad-jar",
+        "namespace": "default",
+        "uid": "43c9b43d-dd61-4b86-a479-a102c139f85f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:18:37Z",
+      "message": "Starting deployment",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:50Z",
+        "name": "Job.1689249286",
+        "namespace": "default",
+        "resourceVersion": "2651717",
+        "uid": "8f152433-b550-4b1f-8f1e-d9fda6eb8235"
+      },
+      "reason": "Submit",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "Job"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 7,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:50Z",
+      "involvedObject": {
+        "apiVersion": "flink.apache.org/v1beta1",
+        "kind": "FlinkSessionJob",
+        "name": "session-bad-jar",
+        "namespace": "default",
+        "uid": "43c9b43d-dd61-4b86-a479-a102c139f85f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:18:37Z",
+      "message": "http://jars/does-not-exist.jar -> http://jars/does-not-exist.jar",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:50Z",
+        "name": "Job.414693825",
+        "namespace": "default",
+        "resourceVersion": "2651718",
+        "uid": "fb3d754c-7440-4b95-b6f6-106431cb355f"
+      },
+      "reason": "Error",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "Job"
+      },
+      "type": "Warning"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-12-27T17:17:14.512210Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "session-7d4d784449-chkfh",
+        "namespace": "default",
+        "resourceVersion": "2651389",
+        "uid": "f73e7ef0-dbae-4bb4-87da-987cd9ffdb3c"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned default/session-7d4d784449-chkfh to kubectl-flink-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:14Z",
+        "name": "session-7d4d784449-chkfh.18f52bd85f104f1d",
+        "namespace": "default",
+        "resourceVersion": "2651391",
+        "uid": "11da38b9-9995-413e-bebd-13718a317183"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-kubectl-flink-control-plane",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:14Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-7d4d784449-chkfh",
+        "namespace": "default",
+        "resourceVersion": "2651390",
+        "uid": "f73e7ef0-dbae-4bb4-87da-987cd9ffdb3c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:14Z",
+      "message": "Container image \"flink:2.2\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:14Z",
+        "name": "session-7d4d784449-chkfh.18f52bd87480e567",
+        "namespace": "default",
+        "resourceVersion": "2651401",
+        "uid": "f6ad8864-2ec8-45a1-8472-a0c70ea8c7e9"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:14Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-7d4d784449-chkfh",
+        "namespace": "default",
+        "resourceVersion": "2651390",
+        "uid": "f73e7ef0-dbae-4bb4-87da-987cd9ffdb3c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:14Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:14Z",
+        "name": "session-7d4d784449-chkfh.18f52bd874f54cb8",
+        "namespace": "default",
+        "resourceVersion": "2651403",
+        "uid": "731a1c21-9239-469e-9fc0-817b05a0c592"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:14Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-7d4d784449-chkfh",
+        "namespace": "default",
+        "resourceVersion": "2651390",
+        "uid": "f73e7ef0-dbae-4bb4-87da-987cd9ffdb3c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:14Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:14Z",
+        "name": "session-7d4d784449-chkfh.18f52bd876d9fdc6",
+        "namespace": "default",
+        "resourceVersion": "2651404",
+        "uid": "a3cf646e-22f3-4989-8ff2-d9c12c55dfba"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:15Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-7d4d784449-chkfh",
+        "namespace": "default",
+        "resourceVersion": "2651390",
+        "uid": "f73e7ef0-dbae-4bb4-87da-987cd9ffdb3c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:18Z",
+      "message": "Startup probe failed: Get \"http://10.244.0.66:8081/config\": dial tcp 10.244.0.66:8081: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:15Z",
+        "name": "session-7d4d784449-chkfh.18f52bd8ad173198",
+        "namespace": "default",
+        "resourceVersion": "2651483",
+        "uid": "6260cffc-4053-4504-8cc5-9363c9aa3241"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Warning"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-12-27T17:17:51.421091Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-1",
+        "namespace": "default",
+        "resourceVersion": "2651582",
+        "uid": "594e63a7-177a-4743-8642-eca6fc452fd6"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned default/session-taskmanager-1-1 to kubectl-flink-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:51Z",
+        "name": "session-taskmanager-1-1.18f52be0f701271d",
+        "namespace": "default",
+        "resourceVersion": "2651586",
+        "uid": "34b21ac5-4def-45d2-886c-c4f2a3c90e4b"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-kubectl-flink-control-plane",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-1",
+        "namespace": "default",
+        "resourceVersion": "2651584",
+        "uid": "594e63a7-177a-4743-8642-eca6fc452fd6"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:51Z",
+      "message": "Container image \"flink:2.2\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:51Z",
+        "name": "session-taskmanager-1-1.18f52be10ca68cc5",
+        "namespace": "default",
+        "resourceVersion": "2651592",
+        "uid": "97c97784-50a4-4c44-8ea6-a718b5821986"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-1",
+        "namespace": "default",
+        "resourceVersion": "2651584",
+        "uid": "594e63a7-177a-4743-8642-eca6fc452fd6"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:51Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:51Z",
+        "name": "session-taskmanager-1-1.18f52be10d542f21",
+        "namespace": "default",
+        "resourceVersion": "2651596",
+        "uid": "b773c9b7-ca0d-45f8-b5c2-ffbe6dd3c9be"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-1",
+        "namespace": "default",
+        "resourceVersion": "2651584",
+        "uid": "594e63a7-177a-4743-8642-eca6fc452fd6"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:51Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:51Z",
+        "name": "session-taskmanager-1-1.18f52be10f6ef94e",
+        "namespace": "default",
+        "resourceVersion": "2651597",
+        "uid": "c6d87f4b-2819-473c-8ee3-7185fcf8ba44"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-12-27T17:17:51.419324Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-2",
+        "namespace": "default",
+        "resourceVersion": "2651581",
+        "uid": "c7347c79-ace5-4ece-a475-4a0498c55a4c"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned default/session-taskmanager-1-2 to kubectl-flink-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:51Z",
+        "name": "session-taskmanager-1-2.18f52be0f6e6352a",
+        "namespace": "default",
+        "resourceVersion": "2651585",
+        "uid": "87fcf26b-a91d-4f4a-bb2a-be3575ed006b"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-kubectl-flink-control-plane",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-2",
+        "namespace": "default",
+        "resourceVersion": "2651583",
+        "uid": "c7347c79-ace5-4ece-a475-4a0498c55a4c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:51Z",
+      "message": "Container image \"flink:2.2\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:51Z",
+        "name": "session-taskmanager-1-2.18f52be10ca04b0c",
+        "namespace": "default",
+        "resourceVersion": "2651591",
+        "uid": "9ee0f128-68b9-4be7-8a72-f11f0b51910e"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-2",
+        "namespace": "default",
+        "resourceVersion": "2651583",
+        "uid": "c7347c79-ace5-4ece-a475-4a0498c55a4c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:51Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:51Z",
+        "name": "session-taskmanager-1-2.18f52be10d4706cd",
+        "namespace": "default",
+        "resourceVersion": "2651595",
+        "uid": "5a89cf35-aa13-4226-b2ca-5ff4362cad9f"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:17:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-2",
+        "namespace": "default",
+        "resourceVersion": "2651583",
+        "uid": "c7347c79-ace5-4ece-a475-4a0498c55a4c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:17:51Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:17:51Z",
+        "name": "session-taskmanager-1-2.18f52be10f7e9007",
+        "namespace": "default",
+        "resourceVersion": "2651598",
+        "uid": "a975d649-11c9-4880-9355-13d76b104066"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

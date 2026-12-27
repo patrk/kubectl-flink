@@ -1,0 +1,39 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:49Z",
+      "involvedObject": {
+        "apiVersion": "flink.apache.org/v1beta1",
+        "kind": "FlinkSessionJob",
+        "name": "session-no-cluster",
+        "namespace": "default",
+        "uid": "63a54f06-0875-40fc-ab0a-9da4351467b7"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:49Z",
+      "message": "Flink version null is not supported by this operator version",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:49Z",
+        "name": "Operator.1563430585",
+        "namespace": "default",
+        "resourceVersion": "2652078",
+        "uid": "c770e5bb-eaca-4d87-82f0-0ecca0976310"
+      },
+      "reason": "UnsupportedFlinkVersion",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "Operator"
+      },
+      "type": "Warning"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

@@ -78,8 +78,8 @@ func ParseRules(b []byte) ([]*Rule, error) {
 	return CompileRules(doc.Rules)
 }
 
-// builtins are template keys every rule may use.
-var builtins = []string{"job", "namespace", "name"}
+// builtins are template keys every rule may use; resource is the kind as kubectl names it, such as flinkdeployment.
+var builtins = []string{"job", "namespace", "name", "resource"}
 
 // CompileRules validates specs: known signal kinds and layers, compiling expressions, unique ids, and
 // templates that use only captures their conditions define.
@@ -209,7 +209,7 @@ func (c *compiled) match(signals []Signal) (hits []Signal, captures map[string]s
 func Evaluate(rules []*Rule, signals []Signal, job *model.Job) ([]Finding, error) {
 	var out []Finding
 	for _, r := range rules {
-		data := map[string]string{"job": job.Key(), "namespace": job.Namespace, "name": job.Name}
+		data := map[string]string{"job": job.Key(), "namespace": job.Namespace, "name": job.Name, "resource": strings.ToLower(string(job.Kind))}
 		var evidence []Signal
 		ok := true
 		for i := range r.when {

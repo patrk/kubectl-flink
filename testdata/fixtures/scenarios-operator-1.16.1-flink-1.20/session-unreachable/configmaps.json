@@ -1,0 +1,38 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "data": {
+        "flink-conf.yaml": "",
+        "log4j-console.properties": ""
+      },
+      "kind": "ConfigMap",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:28Z",
+        "labels": {
+          "app": "session",
+          "type": "flink-native-kubernetes"
+        },
+        "name": "flink-config-session",
+        "namespace": "default",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Deployment",
+            "name": "session",
+            "uid": "45c5ba8b-ef17-4a68-9226-a1a2aba1791b"
+          }
+        ],
+        "resourceVersion": "2651996",
+        "uid": "987cf708-4729-4255-b3a3-55798dcbef27"
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

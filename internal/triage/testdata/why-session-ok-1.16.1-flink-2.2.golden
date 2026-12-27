@@ -1,0 +1,29 @@
+FlinkSessionJob default/session-ok in context kind, job 6836ce4107f93e4eb96d09341b67d263 · OK
+
+Matched patterns
+  none of the known patterns matches
+  and nothing else looks wrong
+
+Operator
+  lifecycle STABLE, JobManager -, job RUNNING, reconciled 46s ago, generation 1 (observed 1)
+  spec written by kubectl-client-side-apply, last 49s ago
+
+Kubernetes
+  pod session-7d4d784449-chkfh (jobmanager): Running, ready
+  pod session-taskmanager-1-1 (taskmanager): Running, ready
+  pod session-taskmanager-1-2 (taskmanager): Running, ready
+  warning events, newest first:
+    80s ago Unhealthy ×4 on Pod: Startup probe failed: Get "http://10.244.0.66:8081/config": dial tcp 10.244.0.66:8081: connect: connection refused
+
+Runtime
+  job RUNNING, Flink 2.2.1, 3 job(s) on the cluster
+  no failures since the job started
+  checkpoints: last completed #18 0s ago, interval 2s, 18 completed, 6 failed
+
+Performance
+  rates average the last minute; not judged in the first 2m after the job started
+  Source: Events Generator Source (source): in 0/s, out 553/s; busy 0, backpressured 0, idle 1000 ms/s
+  Flat Map -> Sink: Print to Std. Out (sink): in 552/s, out 0/s; busy 0, backpressured 0, idle 1000 ms/s
+
+HA
+  HA not configured

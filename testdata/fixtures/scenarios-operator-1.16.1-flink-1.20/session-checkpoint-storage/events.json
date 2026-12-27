@@ -1,0 +1,579 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:50Z",
+      "involvedObject": {
+        "apiVersion": "flink.apache.org/v1beta1",
+        "kind": "FlinkSessionJob",
+        "name": "session-checkpoint-storage",
+        "namespace": "default",
+        "uid": "2e58e63f-9810-4365-ae50-1544bbe9e83a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:50Z",
+      "message": "java.util.concurrent.ExecutionException: org.apache.flink.runtime.rest.util.RestClientException: [org.apache.flink.runtime.rest.handler.RestHandlerException: Could not execute application.\n\tat org.apache.flink.runtime.webmonitor.handlers.JarRunHandler.lambda$handleRequest$1(JarRunHandler.java:114)\n\tat java.base/java.util.concurrent.CompletableFuture.uniHandle(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: java.util.concurrent.CompletionException: org.apache.flink.util.FlinkRuntimeException: Could not execute application.\n\tat java.base/java.util.concurrent.CompletableFuture.encodeThrowable(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.completeThrowable(Unknown Source)\n\t... 2 more\nCaused by: org.apache.flink.util.FlinkRuntimeException: Could not execute application.\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.tryExecuteJobs(DetachedApplicationRunner.java:88)\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.run(DetachedApplicationRunner.java:70)\n\tat org.apache.flink.runtime.webmonitor.handlers.JarRunHandler.lambda$handleRequest$0(JarRunHandler.java:108)\n\t... 2 more\nCaused by: org.apache.flink.client.program.ProgramInvocationException: The main method caused an error: Failed to execute job 'State machine job'.\n\tat org.apache.flink.client.program.PackagedProgram.callMainMethod(PackagedProgram.java:373)\n\tat org.apache.flink.client.program.PackagedProgram.invokeInteractiveModeForExecution(PackagedProgram.java:223)\n\tat org.apache.flink.client.ClientUtils.executeProgram(ClientUtils.java:113)\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.tryExecuteJobs(DetachedApplicationRunner.java:84)\n\t... 4 more\nCaused by: org.apache.flink.util.FlinkException: Failed to execute job 'State machine job'.\n\tat org.apache.flink.streaming.api.environment.StreamExecutionEnvironment.executeAsync(StreamExecutionEnvironment.java:2487)\n\tat org.apache.flink.client.program.StreamContextEnvironment.executeAsync(StreamContextEnvironment.java:192)\n\tat org.apache.flink.client.program.StreamContextEnvironment.execute(StreamContextEnvironment.java:117)\n\tat org.apache.flink.streaming.api.environment.StreamExecutionEnvironment.execute(StreamExecutionEnvironment.java:2325)\n\tat org.apache.flink.streaming.examples.statemachine.StateMachineExample.main(StateMachineExample.java:189)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.apache.flink.client.program.PackagedProgram.callMainMethod(PackagedProgram.java:356)\n\t... 7 more\nCaused by: java.lang.RuntimeException: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.\n\tat org.apache.flink.util.ExceptionUtils.rethrow(ExceptionUtils.java:321)\n\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedFunction$2(FunctionUtils.java:75)\n\tat java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$Completion.run(Unknown Source)\n\t... 1 more\nCaused by: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.\n\tat org.apache.flink.runtime.jobmaster.DefaultJobMasterServiceProcess.lambda$new$0(DefaultJobMasterServiceProcess.java:97)\n\tat java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(Unknown Source)\n\tat org.apache.flink.util.MdcUtils.lambda$wrapRunnable$1(MdcUtils.java:70)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\t... 1 more\nCaused by: java.util.concurrent.CompletionException: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.\n\tat java.base/java.util.concurrent.CompletableFuture.encodeThrowable(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.completeThrowable(Unknown Source)\n\t... 5 more\nCaused by: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:365)\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:274)\n\tat org.apache.flink.runtime.executiongraph.DefaultExecutionGraph.enableCheckpointing(DefaultExecutionGraph.java:514)\n\tat org.apache.flink.runtime.executiongraph.DefaultExecutionGraphBuilder.buildGraph(DefaultExecutionGraphBuilder.java:338)\n\tat org.apache.flink.runtime.scheduler.DefaultExecutionGraphFactory.createAndRestoreExecutionGraph(DefaultExecutionGraphFactory.java:173)\n\tat org.apache.flink.runtime.scheduler.SchedulerBase.createAndRestoreExecutionGraph(SchedulerBase.java:382)\n\tat org.apache.flink.runtime.scheduler.SchedulerBase.<init>(SchedulerBase.java:225)\n\tat org.apache.flink.runtime.scheduler.DefaultScheduler.<init>(DefaultScheduler.java:142)\n\tat org.apache.flink.runtime.scheduler.DefaultSchedulerFactory.createInstance(DefaultSchedulerFactory.java:162)\n\tat org.apache.flink.runtime.jobmaster.DefaultSlotPoolServiceSchedulerFactory.createScheduler(DefaultSlotPoolServiceSchedulerFactory.java:121)\n\tat org.apache.flink.runtime.jobmaster.JobMaster.createScheduler(JobMaster.java:406)\n\tat org.apache.flink.runtime.jobmaster.JobMaster.<init>(JobMaster.java:383)\n\tat org.apache.flink.runtime.jobmaster.factories.DefaultJobMasterServiceFactory.internalCreateJobMasterService(DefaultJobMasterServiceFactory.java:128)\n\tat org.apache.flink.runtime.jobmaster.factories.DefaultJobMasterServiceFactory.lambda$createJobMasterService$0(DefaultJobMasterServiceFactory.java:100)\n\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedSupplier$4(FunctionUtils.java:112)\n\t... 5 more\nCaused by: java.io.IOException: Failed to create directory for shared state: file:/sys/flink-checkpoints/5ed33b8106f68935d7da423ab0ee7264/shared\n\tat org.apache.flink.runtime.state.filesystem.FsCheckpointStorageAccess.initializeBaseLocationsForCheckpoint(FsCheckpointStorageAccess.java:143)\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:361)\n\t... 19 more\n] -> org.apache.flink.runtime.rest.util.RestClientException: [org.apache.flink.runtime.rest.handler.RestHandlerException: Could not execute application.\n\tat org.apache.flink.runtime.webmonitor.handlers.JarRunHandler.lambda$handleRequest$1(JarRunHandler.java:114)\n\tat java.base/java.util.concurrent.CompletableFuture.uniHandle(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: java.util.concurrent.CompletionException: org.apache.flink.util.FlinkRuntimeException: Could not execute application.\n\tat java.base/java.util.concurrent.CompletableFuture.encodeThrowable(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.completeThrowable(Unknown Source)\n\t... 2 more\nCaused by: org.apache.flink.util.FlinkRuntimeException: Could not execute application.\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.tryExecuteJobs(DetachedApplicationRunner.java:88)\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.run(DetachedApplicationRunner.java:70)\n\tat org.apache.flink.runtime.webmonitor.handlers.JarRunHandler.lambda$handleRequest$0(JarRunHandler.java:108)\n\t... 2 more\nCaused by: org.apache.flink.client.program.ProgramInvocationException: The main method caused an error: Failed to execute job 'State machine job'.\n\tat org.apache.flink.client.program.PackagedProgram.callMainMethod(PackagedProgram.java:373)\n\tat org.apache.flink.client.program.PackagedProgram.invokeInteractiveModeForExecution(PackagedProgram.java:223)\n\tat org.apache.flink.client.ClientUtils.executeProgram(ClientUtils.java:113)\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.tryExecuteJobs(DetachedApplicationRunner.java:84)\n\t... 4 more\nCaused by: org.apache.flink.util.FlinkException: Failed to execute job 'State machine job'.\n\tat org.apache.flink.streaming.api.environment.StreamExecutionEnvironment.executeAsync(StreamExecutionEnvironment.java:2487)\n\tat org.apache.flink.client.program.StreamContextEnvironment.executeAsync(StreamContextEnvironment.java:192)\n\tat org.apache.flink.client.program.StreamContextEnvironment.execute(StreamContextEnvironment.java:117)\n\tat org.apache.flink.streaming.api.environment.StreamExecutionEnvironment.execute(StreamExecutionEnvironment.java:2325)\n\tat org.apache.flink.streaming.examples.statemachine.StateMachineExample.main(StateMachineExample.java:189)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.apache.flink.client.program.PackagedProgram.callMainMethod(PackagedProgram.java:356)\n\t... 7 more\nCaused by: java.lang.RuntimeException: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.\n\tat org.apache.flink.util.ExceptionUtils.rethrow(ExceptionUtils.java:321)\n\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedFunction$2(FunctionUtils.java:75)\n\tat java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$Completion.run(Unknown Source)\n\t... 1 more\nCaused by: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.\n\tat org.apache.flink.runtime.jobmaster.DefaultJobMasterServiceProcess.lambda$new$0(DefaultJobMasterServiceProcess.java:97)\n\tat java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(Unknown Source)\n\tat org.apache.flink.util.MdcUtils.lambda$wrapRunnable$1(MdcUtils.java:70)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\t... 1 more\nCaused by: java.util.concurrent.CompletionException: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.\n\tat java.base/java.util.concurrent.CompletableFuture.encodeThrowable(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.completeThrowable(Unknown Source)\n\t... 5 more\nCaused by: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:365)\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:274)\n\tat org.apache.flink.runtime.executiongraph.DefaultExecutionGraph.enableCheckpointing(DefaultExecutionGraph.java:514)\n\tat org.apache.flink.runtime.executiongraph.DefaultExecutionGraphBuilder.buildGraph(DefaultExecutionGraphBuilder.java:338)\n\tat org.apache.flink.runtime.scheduler.DefaultExecutionGraphFactory.createAndRestoreExecutionGraph(DefaultExecutionGraphFactory.java:173)\n\tat org.apache.flink.runtime.scheduler.SchedulerBase.createAndRestoreExecutionGraph(SchedulerBase.java:382)\n\tat org.apache.flink.runtime.scheduler.SchedulerBase.<init>(SchedulerBase.java:225)\n\tat org.apache.flink.runtime.scheduler.DefaultScheduler.<init>(DefaultScheduler.java:142)\n\tat org.apache.flink.runtime.scheduler.DefaultSchedulerFactory.createInstance(DefaultSchedulerFactory.java:162)\n\tat org.apache.flink.runtime.jobmaster.DefaultSlotPoolServiceSchedulerFactory.createScheduler(DefaultSlotPoolServiceSchedulerFactory.java:121)\n\tat org.apache.flink.runtime.jobmaster.JobMaster.createScheduler(JobMaster.java:406)\n\tat org.apache.flink.runtime.jobmaster.JobMaster.<init>(JobMaster.java:383)\n\tat org.apache.flink.runtime.jobmaster.factories.DefaultJobMasterServiceFactory.internalCreateJobMasterService(DefaultJobMasterServiceFactory.java:128)\n\tat org.apache.flink.runtime.jobmaster.factories.DefaultJobMasterServiceFactory.lambda$createJobMasterService$0(DefaultJobMasterServiceFactory.java:100)\n\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedSupplier$4(FunctionUtils.java:112)\n\t... 5 more\nCaused by: java.io.IOException: Failed to create directory for shared state: file:/sys/flink-checkpoints/5ed33b8106f68935d7da423ab0ee7264/shared\n\tat org.apache.flink.runtime.state.filesystem.FsCheckpointStorageAccess.initializeBaseLocationsForCheckpoint(FsCheckpointStorageAccess.java:143)\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:361)\n\t... 19 more\n] -> [org.apache.flink.runtime.rest.handler.RestHandlerException: Could not execute application.\n\tat org.apache.flink.runtime.webmonitor.handlers.JarRunHandler.lambda$handleRequest$1(JarRunHandler.java:114)\n\tat java.base/java.util.concurrent.CompletableFuture.uniHandle(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: java.util.concurrent.CompletionException: org.apache.flink.util.FlinkRuntimeException: Could not execute application.\n\tat java.base/java.util.concurrent.CompletableFuture.encodeThrowable(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.completeThrowable(Unknown Source)\n\t... 2 more\nCaused by: org.apache.flink.util.FlinkRuntimeException: Could not execute application.\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.tryExecuteJobs(DetachedApplicationRunner.java:88)\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.run(DetachedApplicationRunner.java:70)\n\tat org.apache.flink.runtime.webmonitor.handlers.JarRunHandler.lambda$handleRequest$0(JarRunHandler.java:108)\n\t... 2 more\nCaused by: org.apache.flink.client.program.ProgramInvocationException: The main method caused an error: Failed to execute job 'State machine job'.\n\tat org.apache.flink.client.program.PackagedProgram.callMainMethod(PackagedProgram.java:373)\n\tat org.apache.flink.client.program.PackagedProgram.invokeInteractiveModeForExecution(PackagedProgram.java:223)\n\tat org.apache.flink.client.ClientUtils.executeProgram(ClientUtils.java:113)\n\tat org.apache.flink.client.deployment.application.DetachedApplicationRunner.tryExecuteJobs(DetachedApplicationRunner.java:84)\n\t... 4 more\nCaused by: org.apache.flink.util.FlinkException: Failed to execute job 'State machine job'.\n\tat org.apache.flink.streaming.api.environment.StreamExecutionEnvironment.executeAsync(StreamExecutionEnvironment.java:2487)\n\tat org.apache.flink.client.program.StreamContextEnvironment.executeAsync(StreamContextEnvironment.java:192)\n\tat org.apache.flink.client.program.StreamContextEnvironment.execute(StreamContextEnvironment.java:117)\n\tat org.apache.flink.streaming.api.environment.StreamExecutionEnvironment.execute(StreamExecutionEnvironment.java:2325)\n\tat org.apache.flink.streaming.examples.statemachine.StateMachineExample.main(StateMachineExample.java:189)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.apache.flink.client.program.PackagedProgram.callMainMethod(PackagedProgram.java:356)\n\t... 7 more\nCaused by: java.lang.RuntimeException: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.\n\tat org.apache.flink.util.ExceptionUtils.rethrow(ExceptionUtils.java:321)\n\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedFunction$2(FunctionUtils.java:75)\n\tat java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$Completion.run(Unknown Source)\n\t... 1 more\nCaused by: org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.\n\tat org.apache.flink.runtime.jobmaster.DefaultJobMasterServiceProcess.lambda$new$0(DefaultJobMasterServiceProcess.java:97)\n\tat java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(Unknown Source)\n\tat org.apache.flink.util.MdcUtils.lambda$wrapRunnable$1(MdcUtils.java:70)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\t... 1 more\nCaused by: java.util.concurrent.CompletionException: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.\n\tat java.base/java.util.concurrent.CompletableFuture.encodeThrowable(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.completeThrowable(Unknown Source)\n\t... 5 more\nCaused by: org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side.\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:365)\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:274)\n\tat org.apache.flink.runtime.executiongraph.DefaultExecutionGraph.enableCheckpointing(DefaultExecutionGraph.java:514)\n\tat org.apache.flink.runtime.executiongraph.DefaultExecutionGraphBuilder.buildGraph(DefaultExecutionGraphBuilder.java:338)\n\tat org.apache.flink.runtime.scheduler.DefaultExecutionGraphFactory.createAndRestoreExecutionGraph(DefaultExecutionGraphFactory.java:173)\n\tat org.apache.flink.runtime.scheduler.SchedulerBase.createAndRestoreExecutionGraph(SchedulerBase.java:382)\n\tat org.apache.flink.runtime.scheduler.SchedulerBase.<init>(SchedulerBase.java:225)\n\tat org.apache.flink.runtime.scheduler.DefaultScheduler.<init>(DefaultScheduler.java:142)\n\tat org.apache.flink.runtime.scheduler.DefaultSchedulerFactory.createInstance(DefaultSchedulerFactory.java:162)\n\tat org.apache.flink.runtime.jobmaster.DefaultSlotPoolServiceSchedulerFactory.createScheduler(DefaultSlotPoolServiceSchedulerFactory.java:121)\n\tat org.apache.flink.runtime.jobmaster.JobMaster.createScheduler(JobMaster.java:406)\n\tat org.apache.flink.runtime.jobmaster.JobMaster.<init>(JobMaster.java:383)\n\tat org.apache.flink.runtime.jobmaster.factories.DefaultJobMasterServiceFactory.internalCreateJobMasterService(DefaultJobMasterServiceFactory.java:128)\n\tat org.apache.flink.runtime.jobmaster.factories.DefaultJobMasterServiceFactory.lambda$createJobMasterService$0(DefaultJobMasterServiceFactory.java:100)\n\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedSupplier$4(FunctionUtils.java:112)\n\t... 5 more\nCaused by: java.io.IOException: Failed to create directory for shared state: file:/sys/flink-checkpoints/5ed33b8106f68935d7da423ab0ee7264/shared\n\tat org.apache.flink.runtime.state.filesystem.FsCheckpointStorageAccess.initializeBaseLocationsForCheckpoint(FsCheckpointStorageAccess.java:143)\n\tat org.apache.flink.runtime.checkpoint.CheckpointCoordinator.<init>(CheckpointCoordinator.java:361)\n\t... 19 more\n]",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:50Z",
+        "name": "Job.253600911",
+        "namespace": "default",
+        "resourceVersion": "2652083",
+        "uid": "95adbec0-0b02-416d-a9b5-7f9c83595b0f"
+      },
+      "reason": "Error",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "Job"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:20:01Z",
+      "involvedObject": {
+        "apiVersion": "flink.apache.org/v1beta1",
+        "kind": "FlinkSessionJob",
+        "name": "session-checkpoint-storage",
+        "namespace": "default",
+        "uid": "2e58e63f-9810-4365-ae50-1544bbe9e83a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:20:01Z",
+      "message": "org.apache.flink.runtime.client.JobInitializationException: Could not start the JobMaster.\n\tat org.apache.flink.runtime.jobmaster.DefaultJobMasterServiceProcess.lambda$new$0(DefaultJobMasterServiceProcess.java:97)\n\tat java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(Unknown Source)\n\tat java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)\n... (30 more lines)",
+      "metadata": {
+        "annotations": {
+          "exception-timestamp": "2026-12-27T17:19:50.136Z"
+        },
+        "creationTimestamp": "2026-12-27T17:20:01Z",
+        "name": "Job.590402473",
+        "namespace": "default",
+        "resourceVersion": "2652138",
+        "uid": "c2881791-0f65-4aa2-84bf-12ecfbe98186"
+      },
+      "reason": "JobException",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "Job"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:20:01Z",
+      "involvedObject": {
+        "apiVersion": "flink.apache.org/v1beta1",
+        "kind": "FlinkSessionJob",
+        "name": "session-checkpoint-storage",
+        "namespace": "default",
+        "uid": "2e58e63f-9810-4365-ae50-1544bbe9e83a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:20:01Z",
+      "message": "Could not start the JobMaster. -> org.apache.flink.util.FlinkRuntimeException: Failed to create checkpoint storage at checkpoint coordinator side. -> Failed to create checkpoint storage at checkpoint coordinator side.",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:20:01Z",
+        "name": "Job.759496755",
+        "namespace": "default",
+        "resourceVersion": "2652127",
+        "uid": "bb178204-d84a-4631-826e-b577d12150e0"
+      },
+      "reason": "Error",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "Job"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:48Z",
+      "involvedObject": {
+        "apiVersion": "flink.apache.org/v1beta1",
+        "kind": "FlinkSessionJob",
+        "name": "session-checkpoint-storage",
+        "namespace": "default",
+        "uid": "2e58e63f-9810-4365-ae50-1544bbe9e83a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:48Z",
+      "message": "Starting deployment",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:48Z",
+        "name": "Job.810230004",
+        "namespace": "default",
+        "resourceVersion": "2652067",
+        "uid": "f4481153-0bec-42f5-a7d1-68eb7ee6ed68"
+      },
+      "reason": "Submit",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "Job"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:20:01Z",
+      "involvedObject": {
+        "apiVersion": "flink.apache.org/v1beta1",
+        "kind": "FlinkSessionJob",
+        "name": "session-checkpoint-storage",
+        "namespace": "default",
+        "uid": "2e58e63f-9810-4365-ae50-1544bbe9e83a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:20:01Z",
+      "message": "Job status changed from RECONCILING to FAILED",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:20:01Z",
+        "name": "Job.99340600",
+        "namespace": "default",
+        "resourceVersion": "2652129",
+        "uid": "42bca3e1-6bd4-4422-a7a1-8d9de656b340"
+      },
+      "reason": "JobStatusChanged",
+      "reportingComponent": "",
+      "reportingInstance": "",
+      "source": {
+        "component": "Job"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-12-27T17:19:28.619861Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "session-746789d7d4-q66vb",
+        "namespace": "default",
+        "resourceVersion": "2651979",
+        "uid": "1771fa0d-a89b-4df4-8832-f261a8b61f1d"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned default/session-746789d7d4-q66vb to kubectl-flink-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:28Z",
+        "name": "session-746789d7d4-q66vb.18f52bf79880a9e2",
+        "namespace": "default",
+        "resourceVersion": "2651985",
+        "uid": "d1bdcdb8-f3d1-404e-9701-c7d064f75dc7"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-kubectl-flink-control-plane",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-746789d7d4-q66vb",
+        "namespace": "default",
+        "resourceVersion": "2651983",
+        "uid": "1771fa0d-a89b-4df4-8832-f261a8b61f1d"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:28Z",
+      "message": "Container image \"flink:1.20\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:28Z",
+        "name": "session-746789d7d4-q66vb.18f52bf7ae2b247c",
+        "namespace": "default",
+        "resourceVersion": "2651998",
+        "uid": "5f169b52-b457-4c89-88b4-f54aa16dc926"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:28Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-746789d7d4-q66vb",
+        "namespace": "default",
+        "resourceVersion": "2651983",
+        "uid": "1771fa0d-a89b-4df4-8832-f261a8b61f1d"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:28Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:28Z",
+        "name": "session-746789d7d4-q66vb.18f52bf7aea973ef",
+        "namespace": "default",
+        "resourceVersion": "2652000",
+        "uid": "a18dc306-1dc4-4432-975a-a422715e5e67"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:29Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-746789d7d4-q66vb",
+        "namespace": "default",
+        "resourceVersion": "2651983",
+        "uid": "1771fa0d-a89b-4df4-8832-f261a8b61f1d"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:29Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:29Z",
+        "name": "session-746789d7d4-q66vb.18f52bf7b0cd94bc",
+        "namespace": "default",
+        "resourceVersion": "2652001",
+        "uid": "90a31380-f7a3-4d08-a0d7-f0c5d50ed6f0"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 4,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:29Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-746789d7d4-q66vb",
+        "namespace": "default",
+        "resourceVersion": "2651983",
+        "uid": "1771fa0d-a89b-4df4-8832-f261a8b61f1d"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:32Z",
+      "message": "Startup probe failed: Get \"http://10.244.0.72:8081/config\": dial tcp 10.244.0.72:8081: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:29Z",
+        "name": "session-746789d7d4-q66vb.18f52bf7e69ea0ba",
+        "namespace": "default",
+        "resourceVersion": "2652017",
+        "uid": "b94ce911-3098-4301-bca2-fa5ada03e0b8"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Warning"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-12-27T17:19:50.651328Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-1",
+        "namespace": "default",
+        "resourceVersion": "2652085",
+        "uid": "d8f18454-1f2d-428c-b069-f5275d2a5e63"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned default/session-taskmanager-1-1 to kubectl-flink-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:50Z",
+        "name": "session-taskmanager-1-1.18f52bfcb9ae3c70",
+        "namespace": "default",
+        "resourceVersion": "2652089",
+        "uid": "bdcaff6e-cbb1-4468-a2fa-ffb2e6332302"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-kubectl-flink-control-plane",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-1",
+        "namespace": "default",
+        "resourceVersion": "2652087",
+        "uid": "d8f18454-1f2d-428c-b069-f5275d2a5e63"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:51Z",
+      "message": "Container image \"flink:1.20\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:51Z",
+        "name": "session-taskmanager-1-1.18f52bfcd0752df5",
+        "namespace": "default",
+        "resourceVersion": "2652095",
+        "uid": "ab6a6c80-2af6-4cb3-b5b6-87371ccd4ae7"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-1",
+        "namespace": "default",
+        "resourceVersion": "2652087",
+        "uid": "d8f18454-1f2d-428c-b069-f5275d2a5e63"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:51Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:51Z",
+        "name": "session-taskmanager-1-1.18f52bfcd132b6a0",
+        "namespace": "default",
+        "resourceVersion": "2652099",
+        "uid": "a12f7bbe-3873-4fdd-b654-02952a46972e"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-1",
+        "namespace": "default",
+        "resourceVersion": "2652087",
+        "uid": "d8f18454-1f2d-428c-b069-f5275d2a5e63"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:51Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:51Z",
+        "name": "session-taskmanager-1-1.18f52bfcd38b8d91",
+        "namespace": "default",
+        "resourceVersion": "2652102",
+        "uid": "a97a00eb-316f-4ab5-997b-571d35ec7443"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-12-27T17:19:50.657690Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-2",
+        "namespace": "default",
+        "resourceVersion": "2652086",
+        "uid": "cc099bad-16a3-4ddd-8f3f-a20da2e2628f"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned default/session-taskmanager-1-2 to kubectl-flink-control-plane",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:50Z",
+        "name": "session-taskmanager-1-2.18f52bfcba0f3c4f",
+        "namespace": "default",
+        "resourceVersion": "2652090",
+        "uid": "752d2389-dedd-4598-9009-03b740a335ed"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-kubectl-flink-control-plane",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-2",
+        "namespace": "default",
+        "resourceVersion": "2652088",
+        "uid": "cc099bad-16a3-4ddd-8f3f-a20da2e2628f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:51Z",
+      "message": "Container image \"flink:1.20\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:51Z",
+        "name": "session-taskmanager-1-2.18f52bfcd07a0be3",
+        "namespace": "default",
+        "resourceVersion": "2652097",
+        "uid": "994fbfbf-cc89-4c40-9e2e-59d34d382a46"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-2",
+        "namespace": "default",
+        "resourceVersion": "2652088",
+        "uid": "cc099bad-16a3-4ddd-8f3f-a20da2e2628f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:51Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:51Z",
+        "name": "session-taskmanager-1-2.18f52bfcd14d619d",
+        "namespace": "default",
+        "resourceVersion": "2652100",
+        "uid": "acc01285-967d-4e1a-8b38-8d2b61d14d2c"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-12-27T17:19:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{flink-main-container}",
+        "kind": "Pod",
+        "name": "session-taskmanager-1-2",
+        "namespace": "default",
+        "resourceVersion": "2652088",
+        "uid": "cc099bad-16a3-4ddd-8f3f-a20da2e2628f"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-27T17:19:51Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-27T17:19:51Z",
+        "name": "session-taskmanager-1-2.18f52bfcd38b8dbb",
+        "namespace": "default",
+        "resourceVersion": "2652101",
+        "uid": "6036cfba-3d88-43f1-9ff4-d8118c23f291"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "kubectl-flink-control-plane",
+      "source": {
+        "component": "kubelet",
+        "host": "kubectl-flink-control-plane"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}
