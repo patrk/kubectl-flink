@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/patrk/kubectl-flink/internal/kube/kubetest"
 	"github.com/patrk/kubectl-flink/internal/model"
 	"github.com/patrk/kubectl-flink/internal/triage"
 	"github.com/patrk/kubectl-flink/internal/triage/triagetest"
@@ -83,5 +84,24 @@ func TestScenarioVerdicts(t *testing.T) {
 		if v.Health != w.health {
 			t.Errorf("%s: health %s, want %s; %+v", dir, v.Health, w.health, ev.Health.Findings)
 		}
+	}
+}
+
+// A JobManager that crashed and waits out its back-off is terminated, not waiting: kubelet reports
+// CrashLoopBackOff only from about the fifth restart. Its log, with the cause, is then the current one, and the
+// previous container's log is gone; why must read it.
+func TestScenarioCrashedJobManagerBetweenRestarts(t *testing.T) {
+	s := triagetest.Load(t, "../../testdata/fixtures/scenarios-operator-1.16.1-flink-2.2/checkpoint-storage")
+	pod := kubetest.ReadFixture(t, filepath.Join(s.Dir, "pods.json"))
+	cs := pod["status"].(map[string]any)["containerStatuses"].([]any)[0].(map[string]any)
+	cs["restartCount"] = 1
+	cs["state"] = map[string]any{"terminated": map[string]any{"reason": "Error", "exitCode": 2}}
+	s.API.Put("pods", pod)
+	key := "default/" + pod["metadata"].(map[string]any)["name"].(string)
+	s.API.Set(func() {
+		s.API.Logs = map[string]string{key: s.API.Logs[key+":previous"]}
+	})
+	if v := judge(t, s.Evidence()); len(v.Findings) == 0 || v.Findings[0].ID != "checkpoint-storage-unwritable" {
+		t.Errorf("findings %s, want checkpoint-storage-unwritable first", ids(v))
 	}
 }
