@@ -204,18 +204,21 @@ func Collect(ctx context.Context, src Source, job *model.Job, now time.Time, th 
 }
 
 // collectLogs reads the problem lines of every JobManager container's log, and of its previous container when
-// it has restarted, which is where a crash at startup explains itself.
+// it has restarted, which is where a crash at startup explains itself. A container that crashed and waits out its
+// back-off is terminated, not waiting: kubelet reports CrashLoopBackOff only from about the fifth restart. Its own
+// log then holds the crash, and the one before it is usually gone.
 func collectLogs(ctx context.Context, kc *kube.Client, namespace string, pods []kube.Pod) (lines []LogLine, errs []error) {
 	for i := range pods {
 		p := &pods[i]
 		if p.Labels[kube.LabelComponent] != kube.ComponentJM {
 			continue
 		}
-		var restarted, running bool
+		var readPrevious, readCurrent bool
 		for _, cs := range p.Status.ContainerStatuses {
 			if cs.Name == kube.MainContainer {
-				restarted = cs.RestartCount > 0
-				running = cs.State.Running != nil
+				crashed := cs.State.Terminated != nil
+				readPrevious = cs.RestartCount > 0 && !crashed
+				readCurrent = cs.State.Running != nil || crashed
 			}
 		}
 		read := func(previous bool) {
@@ -233,10 +236,10 @@ func collectLogs(ctx context.Context, kc *kube.Client, namespace string, pods []
 				}
 			}
 		}
-		if restarted {
+		if readPrevious {
 			read(true)
 		}
-		if running {
+		if readCurrent {
 			read(false)
 		}
 	}

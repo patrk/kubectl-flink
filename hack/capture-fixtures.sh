@@ -63,13 +63,25 @@ fi
 get "/jobs/$jid/checkpoints" checkpoints
 optional "/jobs/$jid/checkpoints/config" checkpoints-config
 get "/jobs/$jid/config" job-config
+# metric <path> <name>: like get with a non-empty answer, but a job that stops running, such as one in a restart
+# loop that was RUNNING for a moment, reports no metrics; then its metrics are skipped, and the caller stops.
+metric() {
+  for _ in $(seq 30); do
+    curl -sf "localhost:$port$1" > "$OUT/rest/$2.json" && jq -e 'length > 0' "$OUT/rest/$2.json" >/dev/null && return
+    [[ $(curl -sf "localhost:$port/jobs/$jid" | jq -r .state) == RUNNING ]] || { rm -f "$OUT/rest/$2.json"; return 1; }
+    sleep 2
+  done
+  echo "GET $1 did not satisfy 'length > 0' for 60 s: $(curl -s "localhost:$port$1" | head -c 300)" >&2
+  exit 1
+}
 # Metrics only of a running job. The names list shows which optional metrics, such as a source's
 # <operator>.pendingRecords, a vertex has.
 if [[ $(jq -r .state "$OUT/rest/job.json") == RUNNING ]]; then
   for vid in $(jq -r '.vertices[].id' "$OUT/rest/job.json"); do
     optional "/jobs/$jid/vertices/$vid/backpressure" "backpressure-$vid"
-    get "/jobs/$jid/vertices/$vid/subtasks/metrics" "metric-names-$vid" 'length > 0'
-    get "/jobs/$jid/vertices/$vid/subtasks/metrics?get=busyTimeMsPerSecond,backPressuredTimeMsPerSecond,idleTimeMsPerSecond,numRecordsInPerSecond,numRecordsOutPerSecond&agg=sum,max,avg,min" "metrics-$vid" 'length > 0'
+    metric "/jobs/$jid/vertices/$vid/subtasks/metrics" "metric-names-$vid" &&
+      metric "/jobs/$jid/vertices/$vid/subtasks/metrics?get=busyTimeMsPerSecond,backPressuredTimeMsPerSecond,idleTimeMsPerSecond,numRecordsInPerSecond,numRecordsOutPerSecond&agg=sum,max,avg,min" "metrics-$vid" ||
+      { echo "skipped metrics: job $jid is no longer RUNNING" >&2; rm -f "$OUT"/rest/{backpressure,metric-names,metrics}-*.json; break; }
   done
 fi
 echo "fixtures in $OUT"
