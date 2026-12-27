@@ -204,7 +204,7 @@ func (a *assessor) operator() {
 	case "ROLLED_BACK":
 		a.add(Degraded, "rolled back: running the last stable spec, not the current one")
 	case "UPGRADING", "ROLLING_BACK":
-		a.timed(j.ReconciledAt, a.th.StuckAfter, Stuck, "lifecycle "+j.Lifecycle)
+		a.timed(a.reconcileStart(), a.th.StuckAfter, Stuck, "lifecycle "+j.Lifecycle)
 	}
 }
 
@@ -310,7 +310,19 @@ func (a *assessor) statusError() {
 		a.add(Stuck, "%s", msg)
 		return
 	}
-	a.timed(j.ReconciledAt, a.th.Grace, Degraded, msg)
+	a.timed(a.reconcileStart(), a.th.Grace, Degraded, msg)
+}
+
+// reconcileStart is when the operator began acting on the current spec. reconciliationTimestamp says so, except
+// for a FlinkSessionJob whose submission fails, such as on a jar the operator cannot fetch: the operator retries it
+// from scratch and resets the timestamp each time, so the job would never look stuck. The spec change bounds the
+// start there. It is used only while the operator reports an error: an upgrade the autoscaler starts has no spec
+// change, and an old spec time would call it stuck at once.
+func (a *assessor) reconcileStart() time.Time {
+	if a.j.Kind == KindSessionJob && a.j.Error != nil {
+		return first(a.j.SpecChangedAt, a.j.ReconciledAt)
+	}
+	return a.j.ReconciledAt
 }
 
 // pods compares ready TaskManagers with the desired count. It runs only when pods were read, and only for a

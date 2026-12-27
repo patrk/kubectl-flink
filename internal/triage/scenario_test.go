@@ -64,7 +64,7 @@ func TestScenarioVerdicts(t *testing.T) {
 		"session-ok":                 {"", model.OK},
 		"session-unreachable":        {"dependency-unreachable", model.Failed},
 		"session-checkpoint-storage": {"checkpoint-storage-unwritable", model.Failed},
-		"session-bad-jar":            {"", model.Progressing},
+		"session-bad-jar":            {"jar-fetch-failed", model.Progressing},
 		"session-no-cluster":         {"session-cluster-missing", model.Progressing},
 	}
 	dirs, _ := filepath.Glob("../../testdata/fixtures/scenarios-*/*")

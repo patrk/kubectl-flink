@@ -72,6 +72,30 @@ func TestAssess(t *testing.T) {
 		{"error while stable, session job", func(j *Job) {
 			j.Kind, j.JMStatus, j.Error = KindSessionJob, "", ParseStatusError(`{"type":"a.B","message":"boom"}`)
 		}, Stuck, "operator error: boom"},
+		// The operator retries a failed session job submission from scratch and resets reconciliationTimestamp
+		// each time, so only the spec change says how long the upgrade has been going on.
+		{"session job upgrade retried for long", func(j *Job) {
+			j.Kind, j.JMStatus, j.Lifecycle, j.JobState = KindSessionJob, "", "UPGRADING", "RECONCILING"
+			j.ReconciledAt, j.JobStateSince, j.SpecChangedAt = ago(time.Minute), time.Time{}, ago(12*time.Minute)
+			j.Error = ParseStatusError(`{"type":"a.B","message":"java.io.FileNotFoundException: http://jars/x.jar"}`)
+		}, Stuck, "lifecycle UPGRADING for 12m"},
+		{"session job upgrade retried briefly", func(j *Job) {
+			j.Kind, j.JMStatus, j.Lifecycle, j.JobState = KindSessionJob, "", "UPGRADING", "RECONCILING"
+			j.ReconciledAt, j.JobStateSince, j.SpecChangedAt = ago(time.Minute), time.Time{}, ago(90*time.Second)
+			j.Error = ParseStatusError(`{"type":"a.B","message":"java.io.FileNotFoundException: http://jars/x.jar"}`)
+		}, Progressing, "lifecycle UPGRADING"},
+		{"session job upgrade retried, error past grace", func(j *Job) {
+			j.Kind, j.JMStatus, j.Lifecycle, j.JobState = KindSessionJob, "", "UPGRADING", "RECONCILING"
+			j.ReconciledAt, j.JobStateSince, j.SpecChangedAt = ago(time.Minute), time.Time{}, ago(4*time.Minute)
+			j.Error = ParseStatusError(`{"type":"a.B","message":"java.io.FileNotFoundException: http://jars/x.jar"}`)
+		}, Degraded, "operator error: java.io.FileNotFoundException: http://jars/x.jar for 4m"},
+		{"session job upgrade retried, spec time unknown", func(j *Job) {
+			j.Kind, j.JMStatus, j.Lifecycle, j.SpecChangedAt = KindSessionJob, "", "UPGRADING", time.Time{}
+			j.Error = ParseStatusError("boom")
+		}, Stuck, "lifecycle UPGRADING for 60m"},
+		{"session job upgrade without a spec change, such as by the autoscaler", func(j *Job) {
+			j.Kind, j.JMStatus, j.Lifecycle, j.ReconciledAt = KindSessionJob, "", "UPGRADING", ago(time.Minute)
+		}, Progressing, "lifecycle UPGRADING"},
 		{"suspended", func(j *Job) {
 			j.SpecJobState, j.Lifecycle, j.JobState, j.JMStatus = "suspended", "SUSPENDED", "FINISHED", "MISSING"
 		}, Suspended, "suspended"},

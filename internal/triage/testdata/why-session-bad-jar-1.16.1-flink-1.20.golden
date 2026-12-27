@@ -1,10 +1,15 @@
 FlinkSessionJob default/session-bad-jar in context kind, job 3557ad634b4698487eff60aec9f873d5 · PROGRESSING
+  PROGRESSING from the status and pods, as ls shows it; the patterns below find FAILED: The operator cannot download the job jar http://jars/does-not-exist.jar
   lifecycle UPGRADING
   job RECONCILING
 
 Matched patterns
-  none of the known patterns matches
-  and nothing else looks wrong
+  1. FAILED: The operator cannot download the job jar http://jars/does-not-exist.jar (operator)
+    The operator downloads the jar of a session job itself and uploads it to the session cluster, so the job is not submitted until the download works. It
+    retries on every reconcile. The server has no file at that URL (HTTP 404 or 410).
+    Next: Fix spec.job.jarURI, or make it reachable from the operator pod. From operator 1.16, the operator settings kubernetes.operator.user.artifacts.* set
+    the allowed schemes and hosts, the timeouts and the maximum size.
+    · operator.error: java.io.FileNotFoundException: http://jars/does-not-exist.jar
 
 Operator
   lifecycle UPGRADING, JobManager -, job RECONCILING, reconciled 4s ago, generation 1 (observed 1)

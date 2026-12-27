@@ -360,6 +360,7 @@ SESSION_JOB=session-checkpoint-storage KUBE_CONTEXT=$KUBE_CONTEXT OUT=$OUT/sessi
 save_session session-checkpoint-storage session-checkpoint-storage
 check_why session-checkpoint-storage checkpoint-storage-unwritable
 save_session session-bad-jar session-bad-jar
+check_why session-bad-jar jar-fetch-failed
 save_session session-no-cluster session-no-cluster
 check_why session-no-cluster session-cluster-missing
 echo "scenarios in $OUT"

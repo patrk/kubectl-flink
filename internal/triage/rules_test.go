@@ -92,6 +92,25 @@ func TestCrashLoopComponent(t *testing.T) {
 	}
 }
 
+// The operator's other jar download failures, which the session-bad-jar fixture (a 404) does not show.
+func TestJarFetchFailed(t *testing.T) {
+	for text, want := range map[string]string{
+		"java.io.IOException: Server returned HTTP response code: 403 for URL: https://repo/x.jar":                                "The server answers HTTP 403.",
+		"Timed out (> 1m) while fetching artifact from 'https://repo/x.jar'":                                                      "Timed out (> 1m) while fetching artifact from 'https://repo/x.jar'",
+		"Refusing to fetch artifact from 'https://repo/x.jar': declared size 300 bytes exceeds the configured limit of 200 bytes": "declared size 300 bytes",
+		"Too many redirects (>5) while fetching artifact from 'https://repo/x.jar'":                                               "Too many redirects",
+	} {
+		findings, err := triage.Evaluate(triage.DefaultRules(), []triage.Signal{{Kind: triage.SigOperatorError, Text: text}}, job)
+		if err != nil || len(findings) != 1 || findings[0].ID != "jar-fetch-failed" {
+			t.Errorf("%s: %+v %v", text, findings, err)
+			continue
+		}
+		if f := findings[0]; f.Title != "The operator cannot download the job jar https://repo/x.jar" || !strings.Contains(f.Explain, want) {
+			t.Errorf("%s: title %q explain %q", text, f.Title, f.Explain)
+		}
+	}
+}
+
 func TestDefaultSupersedesKnownRules(t *testing.T) {
 	ids := map[string]bool{}
 	for _, r := range triage.DefaultRules() {
