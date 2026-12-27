@@ -40,10 +40,13 @@ wait_for() {
   done
 }
 # wait_pod <name> <regex>: waits until the JobManager container's waiting reason matches, so a fixture shows the
-# real failure rather than a startup state.
+# real failure rather than a startup state. A container that has restarted also counts with its terminated reason:
+# kubelet keeps a crashed container terminated during its back-off and reports CrashLoopBackOff only from about
+# the fifth restart, minutes later for a JobManager.
 wait_pod() {
   local deadline=$((SECONDS + 300))
-  until [[ "$(k get pods -l "app=$1,component=jobmanager" -o jsonpath='{.items[*].status.containerStatuses[*].state.waiting.reason}')" =~ $2 ]]; do
+  until [[ "$(k get pods -l "app=$1,component=jobmanager" -o json | jq -r '.items[].status.containerStatuses[]?
+      | .state.waiting.reason // (select(.restartCount > 0) | .state.terminated.reason) // empty')" =~ $2 ]]; do
     (( SECONDS > deadline )) && { echo "$1: timeout waiting for pod reason =~ $2" >&2; diagnose_scheduling; return 1; }
     sleep 5
   done
@@ -148,7 +151,7 @@ wait_pod bad-image 'ImagePullBackOff'
 wait_for bad-image '{.status.jobManagerDeploymentStatus}' '^ERROR$' 300
 save bad-image
 check_why bad-image image-pull
-wait_pod missing-jar 'CrashLoopBackOff'
+wait_pod missing-jar 'CrashLoopBackOff|Error'
 wait_for missing-jar '{.status.jobManagerDeploymentStatus}' '^ERROR$' 300
 save missing-jar
 check_why missing-jar jar-missing
@@ -161,7 +164,7 @@ check_why missing-secret mount-failed
 wait_pod_event unschedulable 'FailedScheduling'
 save unschedulable
 check_why unschedulable unschedulable
-wait_pod checkpoint-storage 'CrashLoopBackOff'
+wait_pod checkpoint-storage 'CrashLoopBackOff|Error'
 save checkpoint-storage
 check_why checkpoint-storage checkpoint-storage-unwritable
 # The first batch is deleted before the second starts, which runs five jobs to RUNNING at 2 GiB each.
