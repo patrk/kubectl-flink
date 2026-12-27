@@ -39,6 +39,36 @@ A use-case ID in a label, a team label, and `why` on an ID in another namespace.
 </picture>
 
 
+## Incidents in a real pipeline
+
+The shop namespace of `make demo` runs a checkout pipeline of nine operators that asks an inventory service over
+HTTP for every order, and a clickstream whose crawler traffic lands on one key. The service is real; its latency
+and replicas are what the recordings change. Waits for Flink's one-minute rates are cut, and the screen says so.
+
+The database gets slow: the job still runs and its status is fine, but `why` reads the metrics. The enrichment is
+the bottleneck, and the advice is to check the database's latency before adding parallelism.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/patrk/kubectl-flink/releases/download/demo/slowdb-light.gif">
+  <img alt="The inventory database slows down; why names the back pressure and the bottleneck operator" src="https://github.com/patrk/kubectl-flink/releases/download/demo/slowdb.gif">
+</picture>
+
+The database goes down: the job restarts in a loop. Every restart resets its state, so `ls` counts the failures
+from the operator's events instead, and `why` names the unreachable dependency.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/patrk/kubectl-flink/releases/download/demo/dbdown-light.gif">
+  <img alt="The inventory database goes down; ls shows the restart loop and why the unreachable dependency" src="https://github.com/patrk/kubectl-flink/releases/download/demo/dbdown.gif">
+</picture>
+
+A hot key: one subtask saturated while the others have time to spare. More parallelism would not help.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/patrk/kubectl-flink/releases/download/demo/hotkey-light.gif">
+  <img alt="A clickstream job with a hot key; why names the skew and the graph marks it" src="https://github.com/patrk/kubectl-flink/releases/download/demo/hotkey.gif">
+</picture>
+
+
 ## At scale
 
 `make demo flood` adds 2,000 FlinkDeployments in 40 namespaces to the example jobs. Their specs and statuses are
@@ -86,5 +116,6 @@ to take them.
 |:---|:---|:---|
 | Which of 2,000 jobs need attention? | `get -A` shows lifecycle and job state; restarts, missing TaskManagers and stale reconciles need a `describe` per job | `ls -A --unhealthy`, or `top`: one health value per job, the worst first |
 | Why is this one failing? | `describe` for `status.error` in a JSON string, `get pods`, `logs --previous` on the right container, a port-forward to the web UI for exceptions: five steps, and the pod and container names | `why <job>`: the cause first, then the evidence by layer; 26 ms here for a crash loop, 43 ms for a running job asked over REST, 30 ms by ID across 2,009 jobs |
+| Which operator holds the job back? | A port-forward to the web UI, then the back pressure and busy time of each operator, subtask by subtask, and the exceptions and checkpoints tabs for the rest | `why <job>`: the back-pressured operator, the busy one behind it, skew between subtasks, with the numbers; `graph` for all operators |
 | Which job is use case 1234? | `get -A -l use-case=1234`, if you know the label key | `ls -A 1234`, or `/1234` in `top`: any ID label, or the name |
 | What goes into the ticket? | Copy and paste the above, and remove the secrets by hand | `report <job>`, or `R` in `top`: one bundle, secrets redacted |
