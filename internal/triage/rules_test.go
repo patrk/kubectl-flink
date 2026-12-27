@@ -92,6 +92,41 @@ func TestCrashLoopComponent(t *testing.T) {
 	}
 }
 
+// The operator's other jar download failures, which the session-bad-jar fixture (a 404) does not show.
+func TestJarFetchFailed(t *testing.T) {
+	for text, want := range map[string]string{
+		"java.io.IOException: Server returned HTTP response code: 403 for URL: https://repo/x.jar":                                "The server answers HTTP 403.",
+		"Timed out (> 1m) while fetching artifact from 'https://repo/x.jar'":                                                      "Timed out (> 1m) while fetching artifact from 'https://repo/x.jar'",
+		"Refusing to fetch artifact from 'https://repo/x.jar': declared size 300 bytes exceeds the configured limit of 200 bytes": "declared size 300 bytes",
+		"Too many redirects (>5) while fetching artifact from 'https://repo/x.jar'":                                               "Too many redirects",
+	} {
+		findings, err := triage.Evaluate(triage.DefaultRules(), []triage.Signal{{Kind: triage.SigLifecycle, Text: "UPGRADING"}, {Kind: triage.SigOperatorError, Text: text}}, job)
+		if err != nil || len(findings) != 1 || findings[0].ID != "jar-fetch-failed" {
+			t.Errorf("%s: %+v %v", text, findings, err)
+			continue
+		}
+		if f := findings[0]; f.Title != "The operator cannot download the job jar https://repo/x.jar" || !strings.Contains(f.Explain, want) {
+			t.Errorf("%s: title %q explain %q", text, f.Title, f.Explain)
+		}
+	}
+}
+
+// Between two retries the operator clears status.error, so why may see only its Error event, whose message is
+// the URL: on operator 1.15 the URL alone, on 1.16 the URL and the one it was resolved to. A leftover event does
+// not fire once the job has left UPGRADING.
+func TestJarFetchFailedFromEvent(t *testing.T) {
+	for _, msg := range []string{"http://jars/x.jar", "http://jars/x.jar -> http://jars/x.jar"} {
+		ev := triage.Signal{Kind: triage.SigEvent, Text: "Error: " + msg}
+		got := fire(t, []triage.Signal{{Kind: triage.SigLifecycle, Text: "UPGRADING"}, ev})
+		if !slices.Equal(got, []string{"jar-fetch-failed"}) {
+			t.Errorf("%s while upgrading fires %v", msg, got)
+		}
+		if got := fire(t, []triage.Signal{{Kind: triage.SigLifecycle, Text: "STABLE"}, ev}); len(got) != 0 {
+			t.Errorf("%s while stable fires %v", msg, got)
+		}
+	}
+}
+
 func TestDefaultSupersedesKnownRules(t *testing.T) {
 	ids := map[string]bool{}
 	for _, r := range triage.DefaultRules() {

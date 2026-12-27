@@ -39,6 +39,35 @@ rules:
       not downloaded. Kubernetes restarts it, so the pod is in CrashLoopBackOff.
     remedy: 'Fix spec.job.jarURI, or build the jar into the image at that path.'
 
+  # The operator downloads a FlinkSessionJob's jar itself and uploads it to the session cluster. HttpURLConnection
+  # reports 404 and 410 as FileNotFoundException and other codes as an IOException; operator 1.16 adds its own
+  # limits on time, size and redirects. Between two retries the operator clears status.error, so its Error event,
+  # whose message is the URL (on 1.16 followed by " -> " and the URL it resolved to), stands in for it; only while
+  # the job is UPGRADING, since the event outlives a fixed jarURI by an hour.
+  - id: jar-fetch-failed
+    layer: operator
+    severity: FAILED
+    when:
+      - signal: status.lifecycle
+        match: '^UPGRADING$'
+    any:
+      - signal: operator.error
+        match: '(?P<reason>FileNotFoundException): (?P<url>https?://\S+)'
+      - signal: operator.error
+        match: 'Server returned HTTP response code: (?P<code>\d+) for URL: (?P<url>\S+)'
+      - signal: operator.error
+        match: "(?P<detail>(?:Timed out \\(> [^)]+\\) while fetching artifact|Too many redirects \\(>5\\) while fetching artifact|Refusing to fetch artifact|Refusing to follow redirect|Received redirect \\(status \\d+\\)) from '(?P<url>[^']+)'.*)"
+      - signal: event
+        match: '^Error: (?P<url>https?://\S+)(?: -> https?://\S+)?$'
+    title: 'The operator cannot download the job jar {{.url}}'
+    explain: >-
+      The operator downloads the jar of a session job itself and uploads it to the session cluster, so the job
+      is not submitted until the download works. It retries on every reconcile.
+      {{if .reason}}The server has no file at that URL (HTTP 404 or 410).{{else if .code}}The server answers HTTP {{.code}}.{{else if .detail}}{{.detail}}{{end}}
+    remedy: >-
+      Fix spec.job.jarURI, or make it reachable from the operator pod. From operator 1.16, the operator settings
+      kubernetes.operator.user.artifacts.* set the allowed schemes and hosts, the timeouts and the maximum size.
+
   - id: jobmanager-crashloop
     layer: kubernetes
     severity: FAILED
